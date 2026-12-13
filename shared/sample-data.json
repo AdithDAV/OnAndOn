@@ -1,0 +1,72 @@
+{
+  "_about": "Sample week for demos and tests. Meals and exercise choices come from the calorie and gym chats. Profile numbers and set weights are made up, so no real body stats are committed. Put your own numbers in personal-seed.json (gitignored).",
+  "profile": {
+    "name": "Demo user",
+    "age": 25,
+    "sex": "MALE",
+    "heightCm": 178,
+    "currentWeightKg": 95,
+    "goalWeightKg": 80,
+    "weightUnit": "LB",
+    "dailyCalorieTarget": 1800,
+    "proteinTargetG": 140,
+    "fiberTargetG": 30,
+    "addedSugarLimitG": 25,
+    "stepGoal": 8000,
+    "activeBurnFactor": 0.8,
+    "dietaryNotes": "No beef",
+    "availableEquipment": ["DUMBBELL", "BARBELL", "CABLE", "MACHINE", "SMITH", "BODYWEIGHT", "CARDIO_MACHINE"]
+  },
+  "food": [
+    {"date": "2026-12-12", "mealType": "BREAKFAST", "name": "Protein shake", "items": [
+      {"name": "Oikos Triple Zero yogurt", "grams": 130.7, "calories": 77, "proteinG": 15, "carbsG": 7, "fatG": 0, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Amul Gold 6% milk", "grams": 155, "calories": 135, "proteinG": 5, "carbsG": 7, "fatG": 9.3, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Macadamia milk", "grams": 30.6, "calories": 7, "proteinG": 0, "carbsG": 0, "fatG": 0.7, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Whey protein", "grams": 32, "calories": 125, "proteinG": 24.7, "carbsG": 3, "fatG": 1.6, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Banana", "grams": 120, "calories": 107, "proteinG": 1.3, "carbsG": 25, "fatG": 0.4, "fiberG": 3.1, "addedSugarG": 0}
+    ]},
+    {"date": "2026-12-12", "mealType": "LUNCH", "name": "Cava bowl", "source": "PHOTO", "items": [
+      {"name": "Saffron basmati rice", "calories": 210, "proteinG": 4, "carbsG": 45, "fatG": 1, "fiberG": 1, "addedSugarG": 0},
+      {"name": "Red pepper hummus", "calories": 70, "proteinG": 2, "carbsG": 5, "fatG": 5, "fiberG": 2, "addedSugarG": 0},
+      {"name": "Eggplant dip", "calories": 70, "proteinG": 1, "carbsG": 4, "fatG": 6, "fiberG": 2, "addedSugarG": 0},
+      {"name": "Crazy feta", "calories": 70, "proteinG": 3, "carbsG": 1, "fatG": 6, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Falafel", "calories": 140, "proteinG": 5, "carbsG": 14, "fatG": 8, "fiberG": 3, "addedSugarG": 0},
+      {"name": "Crumbled feta", "calories": 90, "proteinG": 5, "carbsG": 1, "fatG": 7, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Pickles", "calories": 5, "proteinG": 0, "carbsG": 1, "fatG": 0, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Fiery broccoli", "calories": 50, "proteinG": 2, "carbsG": 4, "fatG": 3, "fiberG": 2, "addedSugarG": 0},
+      {"name": "Tomato and onion", "calories": 10, "proteinG": 0, "carbsG": 2, "fatG": 0, "fiberG": 1, "addedSugarG": 0},
+      {"name": "Pickled onions", "calories": 25, "proteinG": 0, "carbsG": 5, "fatG": 0, "fiberG": 0, "addedSugarG": 3},
+      {"name": "Skhug", "calories": 50, "proteinG": 0, "carbsG": 1, "fatG": 5, "fiberG": 0, "addedSugarG": 0},
+      {"name": "Pita", "calories": 140, "proteinG": 5, "carbsG": 28, "fatG": 1, "fiberG": 1, "addedSugarG": 1}
+    ]},
+    {"date": "2026-12-12", "mealType": "DRINK", "name": "Electrolyte sachet", "items": [
+      {"name": "Electrolyte sachet", "calories": 60, "proteinG": 0, "carbsG": 15, "fatG": 0, "fiberG": 0, "addedSugarG": 14}
+    ]},
+    {"date": "2026-12-11", "mealType": "DINNER", "name": "Domino's medium stuffed crust, 2 slices", "calories": 480, "proteinG": 20, "carbsG": 56, "fatG": 20, "fiberG": 3, "addedSugarG": 4}
+  ],
+  "activity": [
+    {"date": "2026-12-11", "totalBurned": 2750, "activeCalories": 600, "steps": 7200},
+    {"date": "2026-12-12", "totalBurned": 2900, "activeCalories": 700, "steps": 9500}
+  ],
+  "workouts": [
+    {"date": "2026-12-09", "splitDay": "CHEST_BICEPS", "sets": [
+      {"exerciseId": "high-to-low-cable-fly", "reps": 12, "weight": 25}, {"exerciseId": "high-to-low-cable-fly", "reps": 11, "weight": 25},
+      {"exerciseId": "bayesian-cable-curl", "reps": 12, "weight": 20}, {"exerciseId": "bayesian-cable-curl", "reps": 10, "weight": 20},
+      {"exerciseId": "preacher-curl-machine", "reps": 10, "weight": 40}
+    ]},
+    {"date": "2026-12-10", "splitDay": "BACK_TRICEPS", "sets": [
+      {"exerciseId": "lat-pulldown", "reps": 10, "weight": 110}, {"exerciseId": "lat-pulldown", "reps": 9, "weight": 110},
+      {"exerciseId": "seated-row", "reps": 12, "weight": 100},
+      {"exerciseId": "rope-pushdown", "reps": 12, "weight": 40}, {"exerciseId": "overhead-cable-extension", "reps": 10, "weight": 30}
+    ]},
+    {"date": "2026-12-11", "splitDay": "LEGS", "sets": [
+      {"exerciseId": "leg-press", "reps": 12, "weight": 180}, {"exerciseId": "leg-press", "reps": 12, "weight": 180},
+      {"exerciseId": "calf-raise", "reps": 15, "weight": 90}
+    ]},
+    {"date": "2026-12-12", "splitDay": "SHOULDERS", "sets": [
+      {"exerciseId": "cable-lateral-raise", "reps": 15, "weight": 10}, {"exerciseId": "cable-lateral-raise", "reps": 13, "weight": 10},
+      {"exerciseId": "reverse-pec-deck", "reps": 12, "weight": 50}, {"exerciseId": "face-pull", "reps": 15, "weight": 35},
+      {"exerciseId": "db-shrug", "reps": 12, "weight": 50}
+    ]}
+  ]
+}
