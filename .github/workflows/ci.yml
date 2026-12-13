@@ -25,6 +25,8 @@ jobs:
   frontend:
     name: Frontend tests and build
     runs-on: ubuntu-latest
+    outputs:
+      exists: ${{ steps.app.outputs.exists }}
     steps:
       - uses: actions/checkout@v4
       - name: Check for the React app
@@ -55,7 +57,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: [backend, frontend]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('frontend/package.json') != ''
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.frontend.outputs.exists == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
