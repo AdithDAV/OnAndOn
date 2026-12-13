@@ -1,6 +1,8 @@
 **/node_modules
 **/dist
 **/target
-**/data
+# Local H2 database folders only; backend/src/main/resources/data holds the food and exercise catalogs
+/data
+backend/data
 **/*.local.json
 .git

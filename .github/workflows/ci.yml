@@ -52,6 +52,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t onandon .
+      - name: Start the image and check it serves the API and the app
+        run: |
+          docker run -d --name onandon -p 8080:8080 onandon
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8080/api/health && break
+            sleep 2
+          done
+          curl -fs http://localhost:8080/api/health
+          curl -fs http://localhost:8080/api/splits | grep -q CHEST_BICEPS
+          curl -fs -X POST -H 'Content-Type: application/json' -d '{"ingredients":"200g chicken breast"}' \
+            http://localhost:8080/api/meals/estimate | grep -q '"recognized":true'
+          curl -fs http://localhost:8080/ | grep -q '<div id="root">'
+      - name: Container logs
+        if: failure()
+        run: docker logs onandon
 
   deploy-backend:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
