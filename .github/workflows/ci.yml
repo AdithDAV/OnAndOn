@@ -51,7 +51,16 @@ jobs:
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t onandon .
+      - uses: docker/setup-buildx-action@v3
+      # Reuse image layers between runs, so dependencies are downloaded from npm and
+      # Maven Central only when package-lock.json or pom.xml change.
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          tags: onandon
+          load: true
+          cache-from: type=gha,scope=onandon
+          cache-to: type=gha,scope=onandon,mode=max
       - name: Start the image and check it serves the API and the app
         run: |
           docker run -d --name onandon -p 8080:8080 onandon

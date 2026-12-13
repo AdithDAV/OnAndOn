@@ -9,6 +9,9 @@ RUN npm run build
 # 2. Build the Spring Boot jar with the PWA inside as static files
 FROM maven:3.9-eclipse-temurin-21 AS api
 WORKDIR /api
+# Maven Central answers busy shared build machines (GitHub runners, Render) with
+# 429 Too Many Requests. Retry those downloads with a pause instead of failing the build.
+ENV MAVEN_ARGS="-Daether.connector.http.retryHandler.count=8 -Daether.connector.http.retryHandler.interval=10000 -Daether.connector.http.retryHandler.serviceUnavailable=429,503"
 COPY backend/pom.xml ./
 RUN mvn -B -q dependency:go-offline
 COPY backend/src ./src
