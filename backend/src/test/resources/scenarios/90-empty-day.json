@@ -1,0 +1,9 @@
+{
+ "name": "empty-day",
+ "description": "Nothing logged yet: verdict waits for watch burn",
+ "dayOffset": 0,
+ "meals": [],
+ "burn": null,
+ "workout": null,
+ "expect": {"verdict": "PENDING", "balanceType": null}
+}

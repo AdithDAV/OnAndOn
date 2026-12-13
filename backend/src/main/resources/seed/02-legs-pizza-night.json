@@ -1,0 +1,74 @@
+{
+ "name": "legs-pizza-night",
+ "description": "Legs day followed by pizza, fries and ice cream: surplus",
+ "dayOffset": -3,
+ "meals": [
+  {
+   "name": "Breakfast",
+   "ingredients": "3 eggs\n2 whole wheat bread"
+  },
+  {
+   "name": "Lunch",
+   "ingredients": "150g chicken breast\n200g white rice"
+  },
+  {
+   "name": "Dinner",
+   "ingredients": "4 pizza\n150g french fries\n500ml cola\nice cream: 300-400 kcal"
+  }
+ ],
+ "burn": {
+  "totalBurn": 2900,
+  "activeBurn": 700
+ },
+ "workout": {
+  "split": "LEGS",
+  "sets": [
+   {
+    "exerciseId": "bb-back-squat",
+    "reps": 6,
+    "weight": 100,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "bb-back-squat",
+    "reps": 6,
+    "weight": 100,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "bb-back-squat",
+    "reps": 5,
+    "weight": 100,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "lying-leg-curl",
+    "reps": 12,
+    "weight": 45,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "lying-leg-curl",
+    "reps": 10,
+    "weight": 45,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "hip-thrust",
+    "reps": 10,
+    "weight": 90,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "standing-calf-raise",
+    "reps": 15,
+    "weight": 60,
+    "unit": "kg"
+   }
+  ]
+ },
+ "expect": {
+  "verdict": "BAD",
+  "balanceType": "SURPLUS"
+ }
+}

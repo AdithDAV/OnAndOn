@@ -1,23 +1,24 @@
-# Build output
-backend/target/
-frontend/node_modules/
-frontend/dist/
-
-# Local database files
-backend/data/
-data/
-*.mv.db
-*.trace.db
-
-# Your own numbers and secrets: never commit these
-personal-seed.json
-**/personal-seed*.json
+# Personal body stats: never commit
+personal-stats.local.json
+*.local.json
 .env
 .env.*
 !.env.example
 
-# Editors and OS
+# Local data
+/data/
+backend/data/
+
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/coverage/
+
+# Editors / OS
 .idea/
 .vscode/
 *.iml
 .DS_Store
+backend/src/main/resources/static/

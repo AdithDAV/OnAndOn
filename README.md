@@ -1,70 +1,176 @@
-# OnAndOn: gym and calorie tracker
+# OnAndOn
 
-A mobile-first web app for logging gym sessions and food, with a daily summary that shows calories eaten, protein, fiber, Apple Watch burn (adjusted), deficit or surplus, and a good-or-bad-day verdict.
+A phone-first fitness tracker: gym sessions by muscle-group split, food logging with a full
+nutrient breakdown, and an end-of-day verdict built from your Apple Watch burn.
 
-- **Backend:** Java 21, Spring Boot 4.2, JPA (H2 file database by default, Postgres via `DATABASE_URL`).
-- **Frontend:** React (to be built in `frontend/`), installable on a phone as a PWA.
-- **Shared:** `shared/exercises.json` (exercise library) and `shared/sample-data.json` (a sample week).
+- **Front end:** React + TypeScript + Vite, installable as a PWA (Add to Home Screen)
+- **Back end:** Java 21, Spring Boot 3, JPA (H2 locally, Neon Postgres when hosted)
+- **Tests:** JUnit/MockMvc + Vitest/Testing Library, plus sample-day scenarios that run end to end
 
-## Run the backend
+## Features
+
+**Gym**
+- Splits: Chest + Biceps, Back + Triceps, Shoulders, Legs
+- Tick the equipment your gym has (dumbbells, barbell, cables, machines, Smith, bodyweight) and get one
+  exercise per region (upper/mid/lower chest, biceps long/short head, lats, side delts, quads...)
+- One exercise at a time: form cues, **where you should feel it**, a Swap button for alternatives,
+  then **Next**
+- Log sets with reps and weight (kg/lb toggle)
+
+**Food**
+- Type ingredients with grams (`200g chicken breast`, `White rice - 250 g`, `2 eggs`, `4 oz salmon`)
+- Editable per-item breakdown: calories, protein, carbs, fat, fiber, added sugar. Changing grams rescales the item
+- Calories are always one number. Foods that vary (pizza, curry, burgers...) and typed ranges
+  (`protein bar: 200-250 kcal`, or `300-400` typed into a box) use the **higher** number
+- Foods it doesn't know are flagged in red for you to fill in
+- Photo button: take a picture of the plate and Claude estimates each item (grams, calories, macros)
+  into the same editable breakdown. Anything you typed first (a restaurant, a brand) goes along as a hint.
+  Needs `ANTHROPIC_API_KEY`; without it you type the ingredients yourself
+
+**Today**
+- Enter Apple Watch **Total** and **Active** calories by hand
+- Summary: calories eaten, protein, fiber, total burned, adjusted burn, active calories,
+  deficit or surplus, and a **Good day / Bad day** verdict with reasons. It never lists foods
+- Adjusted burn = total − 25% of active (watches tend to over-count active calories; configurable)
+
+## Personal stats (kept out of git)
 
 ```bash
-cd backend
-mvn test                              # 68 tests
-LOAD_SAMPLE_DATA=true mvn spring-boot:run   # http://localhost:8080
+cp backend/personal-stats.example.json backend/personal-stats.local.json
+# edit weight, goal (CUT / MAINTAIN / BULK), protein g/kg, fiber target, deficit range
 ```
 
-## Environment variables
+`*.local.json` is gitignored. Without the file the app uses neutral defaults from the example.
 
-| Variable | What it does |
+| Field | Meaning |
 |---|---|
-| `SPRING_PROFILES_ACTIVE=postgres` | Use the hosted Postgres database instead of the local H2 file |
-| `DATABASE_URL` | With the postgres profile: Neon's connection string, as Neon shows it (`postgresql://user:password@host/db?sslmode=require`) |
-| `APP_ACCESS_TOKEN` | When set, every `/api/**` call must send `X-App-Token` with this value |
-| `ALLOWED_ORIGINS` | Comma-separated origins allowed to call the API (default `http://localhost:5173`) |
-| `LOAD_SAMPLE_DATA` | `true` loads the sample week into an empty database |
-| `PERSONAL_SEED_PATH` | Path to your own `personal-seed.json` (same shape as `shared/sample-data.json`); gitignored, loaded into an empty database |
+| `goal` | `CUT`, `MAINTAIN` or `BULK` |
+| `proteinPerKg` | protein target = weight × this. A day needs ≥ 90% of it to be good |
+| `rangeMin` / `rangeMax` | CUT: acceptable deficit range. BULK: surplus range. MAINTAIN: `rangeMax` is the allowed swing |
+| `activeBurnDiscount` | share of watch active calories to ignore in adjusted burn |
 
-Your body stats (weight, height, targets) belong only in `personal-seed.json`, which is never committed. The committed sample uses made-up profile numbers.
+## Run locally
 
-## API
+```bash
+# API with five sample days preloaded (in-memory DB)
+cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
-| Endpoint | Purpose |
+# Front end with hot reload (proxies /api to :8080)
+cd frontend && npm install && npm run dev -- --host
+```
+
+Open the printed network URL on your phone (same Wi-Fi) and use **Share → Add to Home Screen**.
+Without the `dev` profile, data is saved to `backend/data/` (gitignored).
+
+## Tests
+
+```bash
+cd backend && mvn test       # unit tests, API tests, dev scenarios
+cd frontend && npm test      # component and helper tests
+```
+
+### Dev test scenarios
+
+`backend/src/main/resources/seed/*.json` holds sample days (meals as ingredient text, watch burn,
+workout sets and the **expected verdict**). The same files:
+
+1. seed the database when running with the `dev` profile (dated relative to today), and
+2. run end to end through the HTTP API in `DevScenarioTest`, which also checks that the summary
+   never contains a food name.
+
+| Scenario | Expected |
 |---|---|
-| `GET/PUT /api/profile` | Targets, units, equipment, dietary notes |
-| `GET/POST /api/food`, `PUT/DELETE /api/food/{id}` | Meals with a per-item breakdown; totals are recalculated from items |
-| `POST /api/food/estimate` | Photo or text estimate (returns 503 until a vision provider is configured) |
-| `GET /api/activity`, `PUT /api/activity/{date}` | Apple Watch total and active calories, steps, weigh-in |
-| `GET /api/summary/{date}`, `GET /api/summary?from&to` | Daily summary and verdict |
-| `GET /api/exercises`, `/{id}`, `/{id}/alternatives`, `/{id}/history` | Exercise library, swaps, history |
-| `GET /api/workouts/plan` | Today's split day with progressive-overload hints |
-| `POST /api/workouts`, `POST /api/workouts/{id}/sets`, `PUT /api/workouts/{id}/finish` | Log a session |
+| Chest + biceps, high protein, ~480 kcal deficit | GOOD |
+| Legs day, pizza night (surplus) | BAD |
+| Shoulders, deficit but protein too low | BAD |
+| Back + triceps on ~770 kcal (crash deficit) | BAD |
+| Today in progress, no watch burn yet | PENDING |
 
-## Rules the app follows
+Test-only edge cases live in `backend/src/test/resources/scenarios/`. To add a scenario, drop in another JSON file.
+The full list of tests and a manual phone check are in [docs/TEST_SCENARIOS.md](docs/TEST_SCENARIOS.md).
 
-- Adjusted burn = resting (total − active) + active × 0.8 (the factor is in the profile).
-- Balance = adjusted burn − eaten; positive is a deficit.
-- A good day: at or under the calorie target, protein at least 80% of target, and no surplus.
-- Overload: when every set at the top weight reaches the top of the rep range, add 5 lb (upper body) or 10 lb (lower body); otherwise aim for one more rep on the weakest set.
-- Split rotation: chest and biceps, back and triceps, legs, shoulders.
+## Deploying
 
-## Hosting (free, no card)
+```
+pull request ──► CI: backend tests, frontend tests, Docker build
+merge to main ─► CI again ─► React app to GitHub Pages
+                          └► Render deploy hook ─► Spring Boot API on Render ─► Neon Postgres
+```
 
-- **Front end:** GitHub Pages, built and deployed by `.github/workflows/ci.yml` on every push to `main` once `frontend/` exists.
-- **Backend:** Render free web service from `render.yaml` (it sleeps after 15 minutes idle and takes about a minute to wake).
-- **Database:** Neon free Postgres.
+Every pull request runs the checks in `.github/workflows/ci.yml`. When a pull request is merged into
+`main`, the same checks run, and only if they pass the workflow deploys both halves. A deploy whose
+setting is missing is skipped with a notice, so the checks stay green before setup is finished.
 
-### One-time setup
+All three services have free plans. Render's free plan sleeps after 15 minutes without traffic, so the
+first request after a break takes about a minute.
 
-1. **Neon:** sign up at neon.tech with GitHub, create a project named `onandon`, then copy the connection string from the project's Connect button.
-2. **Render:** sign up at render.com with GitHub and let it see the OnAndOn repo. Choose New, then Blueprint, pick OnAndOn, and Render reads `render.yaml`. When it asks for values, paste the Neon string into `DATABASE_URL` and a long random text into `APP_ACCESS_TOKEN` (for example from `openssl rand -hex 24`). Your API will be at `https://onandon-api.onrender.com` or a similar name Render shows.
-3. **GitHub Pages:** in the repo's Settings, open Pages and set Source to GitHub Actions. Then in Settings, Secrets and variables, Actions, Variables, add `VITE_API_URL` with your Render URL.
-4. **Phone:** open `https://adithdav.github.io/OnAndOn/`, enter the access token once in Settings, then use Share, Add to Home Screen.
+### One-time setup (in this order)
 
-The repo is public, so nothing secret is in it: the database string, access token and any photo API key live only in Render's settings.
+**1. Neon (database)**
+1. Sign up at [neon.tech](https://neon.tech) (GitHub sign-in works) and create a project, e.g. `onandon`.
+2. On the project dashboard press **Connect** and copy the connection string. It looks like
+   `postgresql://user:password@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require`.
+   Keep it private: it contains the database password.
 
-## Still to do
+**2. Render (API)**
+1. Sign up at [render.com](https://render.com) with GitHub and allow access to the `OnAndOn` repo.
+2. **New → Blueprint**, pick the repo. Render reads `render.yaml` and creates the free `onandon` service.
+3. When it asks for values, paste the Neon string into `DATABASE_URL`, and your Claude key into
+   `ANTHROPIC_API_KEY` (or leave it empty to keep photos off).
+4. Open the service → **Environment** and copy the generated `ONANDON_ACCESS_TOKEN`. That is the
+   passcode the phone app asks for once.
+5. Optional: **Environment → Secret Files**, add `personal-stats.local.json` with your body stats.
+6. **Settings → Deploy Hook**: copy the URL. Note the service address, e.g. `https://onandon.onrender.com`.
 
-- React mobile app (dashboard, guided workout, food entry with editable breakdown, watch numbers, weight trend, settings), built test-first with Vitest.
-- Photo calorie estimates (choose a vision provider; the key goes in an environment variable, never in git).
-- `docs/TEST_SCENARIOS.md`, CI, and hosting.
+**3. GitHub (repo settings)**
+1. **Settings → Secrets and variables → Actions → Secrets**: new secret `RENDER_DEPLOY_HOOK_URL` = the deploy hook URL.
+2. Same page, **Variables** tab: new variable `API_URL` = the Render address, with no trailing slash.
+3. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. Optional: **Settings → Branches → Add rule** for `main`, tick *Require status checks to pass* and pick
+   `backend`, `frontend` and `docker`, so nothing merges with failing tests.
+5. **Actions → CI/CD → Run workflow** on `main` (or merge any pull request) to deploy for the first time.
+
+The app is then at `https://adithdav.github.io/OnAndOn/`. If your Render address or Pages address differ,
+change `API_URL` and the `ALLOWED_ORIGINS` value on Render to match.
+
+**Claude API key:** sign in at [console.anthropic.com](https://console.anthropic.com) (a Console account
+is separate from claude.ai), add credit under **Billing**, then create a key under **API Keys**. Each
+photo is one request, roughly a few cents with the default model. Set `PHOTO_ESTIMATE_MODEL` to use a
+cheaper model.
+
+### Environment variables
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `SPRING_PROFILES_ACTIVE` | Render | `postgres` uses `DATABASE_URL` instead of the local H2 file |
+| `DATABASE_URL` | Render (secret) | Neon connection string (`postgresql://…` or `jdbc:postgresql://…`) |
+| `DATABASE_USERNAME` / `DATABASE_PASSWORD` | Render (secret) | Only if the URL has no user and password in it |
+| `ONANDON_ACCESS_TOKEN` | Render (generated) | Passcode the app asks for; blank turns the check off (local only) |
+| `ALLOWED_ORIGINS` | Render | Comma-separated sites allowed to call the API, e.g. `https://adithdav.github.io` |
+| `ANTHROPIC_API_KEY` | Render (secret) | Turns on photo estimates; blank keeps them off |
+| `PHOTO_ESTIMATE_MODEL` | Render | Claude model for photos, default `claude-opus-5-5` |
+| `PERSONAL_STATS_FILE` | Render | Path of the body-stats secret file |
+| `RENDER_DEPLOY_HOOK_URL` | GitHub secret | Lets Actions start a Render deploy after the tests pass |
+| `API_URL` | GitHub variable | Render address baked into the Pages build as `VITE_API_BASE` |
+
+Never commit any of these values. `.env` and `*.local.json` are gitignored.
+
+### Run it all in Docker instead
+
+One Docker image serves both halves (the React build is served by Spring Boot):
+
+```bash
+docker build -t onandon . && docker run -p 8080:8080 -e ONANDON_ACCESS_TOKEN=pick-a-passcode onandon
+```
+
+## Photo calorie estimates
+
+With `ANTHROPIC_API_KEY` set, `ClaudePhotoAnalyzer` sends the photo (shrunk on the phone to about
+1568 px) and your typed notes to Claude, and gets back structured items. The rules it follows:
+
+- one calorie number per item, and the **higher** estimate when unsure (rounded up);
+- what you typed beats what the photo seems to show; restaurant portions are assumed for restaurant food;
+- assumptions come back as a note under the breakdown, which you can edit before saving.
+
+Tests never call the API: `ClaudeGateway` is a one-method interface that the tests replace with a fake.
+Without a key, `DisabledPhotoAnalyzer` answers "not configured" and you type the ingredients.

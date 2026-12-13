@@ -1,22 +1,24 @@
-# Render Blueprint for the Spring Boot API (free plan, no card needed).
-# Secrets are entered in Render's dashboard when you create the Blueprint; they are never stored in git.
+# Render Blueprint: free web service built from the Dockerfile, backed by a free Neon Postgres.
+# Free instances sleep after ~15 min idle (the first request then takes about a minute).
+# Deploys are started by GitHub Actions (deploy hook) only after the tests pass on main,
+# so Render's own auto-deploy is off.
 services:
   - type: web
-    name: onandon-api
+    name: onandon
     runtime: docker
     plan: free
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: .
-    healthCheckPath: /actuator/health
-    autoDeploy: true
+    autoDeploy: false
+    healthCheckPath: /api/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: postgres
-      - key: ALLOWED_ORIGINS
+      - key: DATABASE_URL            # Neon connection string, postgresql://user:pass@host/db?sslmode=require
+        sync: false
+      - key: ONANDON_ACCESS_TOKEN    # the passcode the phone app asks for once
+        generateValue: true
+      - key: ALLOWED_ORIGINS         # the GitHub Pages site that calls this API
         value: https://adithdav.github.io
-      - key: DATABASE_URL          # Neon connection string (postgresql://...)
+      - key: ANTHROPIC_API_KEY       # optional: turns on photo calorie estimates
         sync: false
-      - key: APP_ACCESS_TOKEN      # any long random text; the phone app sends it with every request
-        sync: false
-      - key: PERSONAL_SEED_PATH    # leave empty on Render
-        value: ""
+      - key: PERSONAL_STATS_FILE     # optional: body stats uploaded as a Render secret file
+        value: /etc/secrets/personal-stats.local.json

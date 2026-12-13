@@ -1,7 +1,6 @@
-backend/target
-backend/data
-frontend/node_modules
-frontend/dist
+**/node_modules
+**/dist
+**/target
+**/data
+**/*.local.json
 .git
-personal-seed*.json
-.env
