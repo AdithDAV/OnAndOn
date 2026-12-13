@@ -1,4 +1,4 @@
-package com.onandon.nutrition.claude;
+package com.onandon.nutrition.vision;
 
 import com.onandon.nutrition.MealItem;
 import com.onandon.nutrition.PhotoAnalyzer.PhotoAnalysis;
@@ -12,18 +12,18 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Claude is faked here: no network, no API key, no cost. */
-class ClaudePhotoAnalyzerTest {
+/** The model is faked here: no network, no API key, no cost. */
+class VisionPhotoAnalyzerTest {
 
-    static class FakeGateway implements ClaudeGateway {
-        ClaudeMealEstimate answer;
+    static class FakeGateway implements VisionGateway {
+        VisionMealEstimate answer;
         String system;
         String userText;
         String imageBase64;
         String mediaType;
 
         @Override
-        public ClaudeMealEstimate estimate(String system, String userText, String imageBase64, String mediaType) {
+        public VisionMealEstimate estimate(String system, String userText, String imageBase64, String mediaType) {
             this.system = system;
             this.userText = userText;
             this.imageBase64 = imageBase64;
@@ -33,16 +33,16 @@ class ClaudePhotoAnalyzerTest {
     }
 
     final FakeGateway gateway = new FakeGateway();
-    final ClaudePhotoAnalyzer analyzer = new ClaudePhotoAnalyzer(gateway);
+    final VisionPhotoAnalyzer analyzer = new VisionPhotoAnalyzer(gateway);
     final byte[] photo = {1, 2, 3};
 
-    static ClaudeMealEstimate.Item item(String name, double grams, double calories) {
-        return new ClaudeMealEstimate.Item(name, grams, calories, 5, 20, 4, 2, 0);
+    static VisionMealEstimate.Item item(String name, double grams, double calories) {
+        return new VisionMealEstimate.Item(name, grams, calories, 5, 20, 4, 2, 0);
     }
 
     @Test
     void cavaBowlPhotoComesBackAsAnEditableBreakdown() {
-        gateway.answer = new ClaudeMealEstimate("Cava bowl",
+        gateway.answer = new VisionMealEstimate("Cava bowl",
                 List.of(item("Saffron basmati rice", 150, 210), item("Falafel", 60, 140), item("Crumbled feta", 28, 90)),
                 "Assumed a regular-size bowl");
 
@@ -61,7 +61,7 @@ class ClaudePhotoAnalyzerTest {
 
     @Test
     void instructionsCarryTheRulesFromTheCalorieChats() {
-        gateway.answer = new ClaudeMealEstimate("Shake", List.of(item("Banana", 120, 107)), null);
+        gateway.answer = new VisionMealEstimate("Shake", List.of(item("Banana", 120, 107)), null);
         analyzer.analyze(photo, "image/png", null);
 
         assertThat(gateway.system).contains("single number").contains("higher estimate").contains("added sugar");
@@ -70,8 +70,8 @@ class ClaudePhotoAnalyzerTest {
 
     @Test
     void caloriesAreOneWholeNumberRoundedUp() {
-        gateway.answer = new ClaudeMealEstimate("Snack",
-                List.of(new ClaudeMealEstimate.Item("Almonds", 28.0, 163.2, -1, 6, 14, 3.5, 0)), null);
+        gateway.answer = new VisionMealEstimate("Snack",
+                List.of(new VisionMealEstimate.Item("Almonds", 28.0, 163.2, -1, 6, 14, 3.5, 0)), null);
 
         MealItem almonds = analyzer.analyze(photo, "image/jpeg", null).orElseThrow().items().getFirst();
 
@@ -81,7 +81,7 @@ class ClaudePhotoAnalyzerTest {
 
     @Test
     void noFoodInThePhotoSaysWhy() {
-        gateway.answer = new ClaudeMealEstimate(null, List.of(), "I can't see any food in this photo");
+        gateway.answer = new VisionMealEstimate(null, List.of(), "I can't see any food in this photo");
 
         assertThatThrownBy(() -> analyzer.analyze(photo, "image/jpeg", null))
                 .isInstanceOf(PhotoAnalysisException.class)
@@ -90,15 +90,15 @@ class ClaudePhotoAnalyzerTest {
 
     @Test
     void noItemsAndNoReasonIsTreatedAsNotRecognised() {
-        gateway.answer = new ClaudeMealEstimate(null, List.of(), "");
+        gateway.answer = new VisionMealEstimate(null, List.of(), "");
 
         assertThat(analyzer.analyze(photo, "image/jpeg", null)).isEqualTo(Optional.empty());
     }
 
     @Test
-    void unsupportedOrHugePicturesAreRefusedWithoutCallingClaude() {
+    void unsupportedOrHugePicturesAreRefusedWithoutCallingTheModel() {
         assertThatThrownBy(() -> analyzer.analyze(photo, "image/heic", null)).hasMessageContaining("JPEG");
-        assertThatThrownBy(() -> analyzer.analyze(new byte[ClaudePhotoAnalyzer.MAX_IMAGE_BYTES + 1], "image/jpeg", null))
+        assertThatThrownBy(() -> analyzer.analyze(new byte[VisionPhotoAnalyzer.MAX_IMAGE_BYTES + 1], "image/jpeg", null))
                 .hasMessageContaining("5 MB");
         assertThat(gateway.system).isNull();
     }

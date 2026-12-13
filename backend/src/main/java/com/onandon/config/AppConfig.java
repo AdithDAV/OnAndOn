@@ -1,8 +1,8 @@
 package com.onandon.config;
 
 import com.onandon.nutrition.DisabledPhotoAnalyzer;
-import com.onandon.nutrition.claude.AnthropicClaudeGateway;
-import com.onandon.nutrition.claude.ClaudePhotoAnalyzer;
+import com.onandon.nutrition.vision.AnthropicVisionGateway;
+import com.onandon.nutrition.vision.VisionPhotoAnalyzer;
 import com.onandon.nutrition.FoodDatabase;
 import com.onandon.nutrition.IngredientParser;
 import com.onandon.nutrition.NutritionEstimator;
@@ -31,14 +31,14 @@ public class AppConfig {
         return ExerciseCatalog.fromClasspath("data/exercises.json");
     }
 
-    /** Claude photo estimates when ANTHROPIC_API_KEY is set; otherwise the photo button asks you to type the meal. */
+    /** Photo estimates when ANTHROPIC_API_KEY and PHOTO_ESTIMATE_MODEL are set; otherwise the photo button asks you to type the meal. */
     @Bean
     @ConditionalOnMissingBean
     public PhotoAnalyzer photoAnalyzer(@Value("${onandon.anthropic.api-key:}") String apiKey,
-                                       @Value("${onandon.anthropic.model:claude-opus-5-5}") String model) {
-        if (apiKey.isBlank()) {
+                                       @Value("${onandon.anthropic.model:}") String model) {
+        if (apiKey.isBlank() || model.isBlank()) {
             return new DisabledPhotoAnalyzer();
         }
-        return new ClaudePhotoAnalyzer(new AnthropicClaudeGateway(apiKey, model));
+        return new VisionPhotoAnalyzer(new AnthropicVisionGateway(apiKey, model));
     }
 }

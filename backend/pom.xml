@@ -33,7 +33,7 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-validation</artifactId>
     </dependency>
-    <!-- Claude API, used for food photo estimates when ANTHROPIC_API_KEY is set -->
+    <!-- Anthropic API, used for food photo estimates when ANTHROPIC_API_KEY is set -->
     <dependency>
       <groupId>com.anthropic</groupId>
       <artifactId>anthropic-java</artifactId>

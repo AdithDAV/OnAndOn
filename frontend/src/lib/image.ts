@@ -1,5 +1,5 @@
 /**
- * Phone photos are often 3-12 MB. Claude needs at most ~1600 px on the long side, so the photo is
+ * Phone photos are often 3-12 MB. The vision model needs at most ~1600 px on the long side, so the photo is
  * shrunk to a JPEG before upload: faster on mobile data and well under the 5 MB API limit.
  * Falls back to the original file when the browser can't decode it here.
  */

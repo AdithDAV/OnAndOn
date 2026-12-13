@@ -23,7 +23,7 @@ nutrient breakdown, and an end-of-day verdict built from your Apple Watch burn.
 - Calories are always one number. Foods that vary (pizza, curry, burgers...) and typed ranges
   (`protein bar: 200-250 kcal`, or `300-400` typed into a box) use the **higher** number
 - Foods it doesn't know are flagged in red for you to fill in
-- Photo button: take a picture of the plate and Claude estimates each item (grams, calories, macros)
+- Photo button: take a picture of the plate and a vision model estimates each item (grams, calories, macros)
   into the same editable breakdown. Anything you typed first (a restaurant, a brand) goes along as a hint.
   Needs `ANTHROPIC_API_KEY`; without it you type the ingredients yourself
 
@@ -113,10 +113,10 @@ first request after a break takes about a minute.
    Keep it private: it contains the database password.
 
 **2. Render (API)**
-1. Sign up at [render.com](https://render.com) with GitHub and allow access to the `OnAndOn` repo.
+1. Sign up at [render.com](https://render.com) with GitHub and allow access to the `onandon` repo.
 2. **New → Blueprint**, pick the repo. Render reads `render.yaml` and creates the free `onandon` service.
-3. When it asks for values, paste the Neon string into `DATABASE_URL`, and your Claude key into
-   `ANTHROPIC_API_KEY` (or leave it empty to keep photos off).
+3. When it asks for values, paste the Neon string into `DATABASE_URL`, and your Anthropic API key into
+   `ANTHROPIC_API_KEY` and a model ID into `PHOTO_ESTIMATE_MODEL` (leave either empty to keep photos off).
 4. Open the service → **Environment** and copy the generated `ONANDON_ACCESS_TOKEN`. That is the
    passcode the phone app asks for once.
 5. Optional: **Environment → Secret Files**, add `personal-stats.local.json` with your body stats.
@@ -130,13 +130,13 @@ first request after a break takes about a minute.
    `backend`, `frontend` and `docker`, so nothing merges with failing tests.
 5. **Actions → CI/CD → Run workflow** on `main` (or merge any pull request) to deploy for the first time.
 
-The app is then at `https://adithdav.github.io/OnAndOn/`. If your Render address or Pages address differ,
+The app is then at `https://adithdav.github.io/onandon/`. If your Render address or Pages address differ,
 change `API_URL` and the `ALLOWED_ORIGINS` value on Render to match.
 
-**Claude API key:** sign in at [console.anthropic.com](https://console.anthropic.com) (a Console account
-is separate from claude.ai), add credit under **Billing**, then create a key under **API Keys**. Each
-photo is one request, roughly a few cents with the default model. Set `PHOTO_ESTIMATE_MODEL` to use a
-cheaper model.
+**Anthropic API key:** sign in at [console.anthropic.com](https://console.anthropic.com) (a Console account
+is separate from your chat subscription), add credit under **Billing**, then create a key under **API Keys**. Each
+photo is one request, roughly a few cents. Pick the model ID for `PHOTO_ESTIMATE_MODEL` from the models page in
+the Console; a smaller model costs less.
 
 ### Environment variables
 
@@ -148,7 +148,7 @@ cheaper model.
 | `ONANDON_ACCESS_TOKEN` | Render (generated) | Passcode the app asks for; blank turns the check off (local only) |
 | `ALLOWED_ORIGINS` | Render | Comma-separated sites allowed to call the API, e.g. `https://adithdav.github.io` |
 | `ANTHROPIC_API_KEY` | Render (secret) | Turns on photo estimates; blank keeps them off |
-| `PHOTO_ESTIMATE_MODEL` | Render | Claude model for photos, default `claude-opus-5-5` |
+| `PHOTO_ESTIMATE_MODEL` | Render | Model ID for photos, from the Anthropic models page; photos stay off until both this and the key are set |
 | `PERSONAL_STATS_FILE` | Render | Path of the body-stats secret file |
 | `RENDER_DEPLOY_HOOK_URL` | GitHub secret | Lets Actions start a Render deploy after the tests pass |
 | `API_URL` | GitHub variable | Render address baked into the Pages build as `VITE_API_BASE` |
@@ -165,12 +165,12 @@ docker build -t onandon . && docker run -p 8080:8080 -e ONANDON_ACCESS_TOKEN=pic
 
 ## Photo calorie estimates
 
-With `ANTHROPIC_API_KEY` set, `ClaudePhotoAnalyzer` sends the photo (shrunk on the phone to about
-1568 px) and your typed notes to Claude, and gets back structured items. The rules it follows:
+With `ANTHROPIC_API_KEY` set, `VisionPhotoAnalyzer` sends the photo (shrunk on the phone to about
+1568 px) and your typed notes to the vision model, and gets back structured items. The rules it follows:
 
 - one calorie number per item, and the **higher** estimate when unsure (rounded up);
 - what you typed beats what the photo seems to show; restaurant portions are assumed for restaurant food;
 - assumptions come back as a note under the breakdown, which you can edit before saving.
 
-Tests never call the API: `ClaudeGateway` is a one-method interface that the tests replace with a fake.
+Tests never call the API: `VisionGateway` is a one-method interface that the tests replace with a fake.
 Without a key, `DisabledPhotoAnalyzer` answers "not configured" and you type the ingredients.

@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// On GitHub Pages the app lives under /OnAndOn/; served by Spring Boot it lives at /.
+// On GitHub Pages the app lives under /<repo name>/; served by Spring Boot it lives at /.
 const base = process.env.VITE_BASE_PATH ?? '/'
 
 export default defineConfig({

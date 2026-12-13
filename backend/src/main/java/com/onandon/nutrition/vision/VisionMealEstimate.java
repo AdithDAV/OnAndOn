@@ -1,11 +1,11 @@
-package com.onandon.nutrition.claude;
+package com.onandon.nutrition.vision;
 
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 
 import java.util.List;
 
-/** The JSON shape Claude is asked to return. The schema sent to the API is generated from this record. */
-public record ClaudeMealEstimate(
+/** The JSON shape the model is asked to return. The schema sent to the API is generated from this record. */
+public record VisionMealEstimate(
         @JsonPropertyDescription("Short name for the meal, e.g. 'Cava bowl' or 'Protein shake'")
         String mealName,
         @JsonPropertyDescription("One entry per ingredient or component you can see or were told about")

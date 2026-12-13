@@ -1,4 +1,4 @@
-package com.onandon.nutrition.claude;
+package com.onandon.nutrition.vision;
 
 import com.onandon.nutrition.MealItem;
 import com.onandon.nutrition.PhotoAnalyzer;
@@ -9,8 +9,8 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
-/** Estimates a meal photo with Claude, using your own ANTHROPIC_API_KEY. Nothing is saved until you press Save. */
-public class ClaudePhotoAnalyzer implements PhotoAnalyzer {
+/** Estimates a meal photo with a vision model, using your own ANTHROPIC_API_KEY. Nothing is saved until you press Save. */
+public class VisionPhotoAnalyzer implements PhotoAnalyzer {
 
     private static final Set<String> IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/gif", "image/webp");
     /** The API takes pictures up to 5 MB; the app shrinks photos well below this before sending. */
@@ -30,9 +30,9 @@ public class ClaudePhotoAnalyzer implements PhotoAnalyzer {
               and say so in notes.
             """;
 
-    private final ClaudeGateway gateway;
+    private final VisionGateway gateway;
 
-    public ClaudePhotoAnalyzer(ClaudeGateway gateway) {
+    public VisionPhotoAnalyzer(VisionGateway gateway) {
         this.gateway = gateway;
     }
 
@@ -51,12 +51,12 @@ public class ClaudePhotoAnalyzer implements PhotoAnalyzer {
             throw new PhotoAnalysisException("The photo is over 5 MB. Try again with a smaller one.");
         }
 
-        ClaudeMealEstimate answer = gateway.estimate(SYSTEM, userText(hint),
+        VisionMealEstimate answer = gateway.estimate(SYSTEM, userText(hint),
                 Base64.getEncoder().encodeToString(image), mediaType);
 
         List<MealItem> items = answer.items() == null ? List.of() : answer.items().stream()
                 .filter(i -> i.name() != null && !i.name().isBlank())
-                .map(ClaudePhotoAnalyzer::toMealItem)
+                .map(VisionPhotoAnalyzer::toMealItem)
                 .toList();
         if (items.isEmpty()) {
             String reason = blankToNull(answer.notes());
@@ -71,7 +71,7 @@ public class ClaudePhotoAnalyzer implements PhotoAnalyzer {
         return blankToNull(hint) == null ? text : text + "\nMy notes about it: " + hint.trim();
     }
 
-    private static MealItem toMealItem(ClaudeMealEstimate.Item i) {
+    private static MealItem toMealItem(VisionMealEstimate.Item i) {
         Double grams = i.grams() == null || i.grams() <= 0 ? null : round1(i.grams());
         return new MealItem(i.name().trim(), grams, (int) Math.ceil(Math.max(0, i.calories())),
                 round1(i.protein()), round1(i.carbs()), round1(i.fat()), round1(i.fiber()), round1(i.addedSugar()),

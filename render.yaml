@@ -18,7 +18,9 @@ services:
         generateValue: true
       - key: ALLOWED_ORIGINS         # the GitHub Pages site that calls this API
         value: https://adithdav.github.io
-      - key: ANTHROPIC_API_KEY       # optional: turns on photo calorie estimates
+      - key: ANTHROPIC_API_KEY       # optional: turns on photo calorie estimates (with PHOTO_ESTIMATE_MODEL)
+        sync: false
+      - key: PHOTO_ESTIMATE_MODEL    # optional: model ID used for photos
         sync: false
       - key: PERSONAL_STATS_FILE     # optional: body stats uploaded as a Render secret file
         value: /etc/secrets/personal-stats.local.json

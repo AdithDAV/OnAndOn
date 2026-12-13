@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /**
  * Turns a meal photo into an editable per-item breakdown. The default implementation is disabled;
- * setting ANTHROPIC_API_KEY switches on the Claude implementation.
+ * setting ANTHROPIC_API_KEY switches on the vision implementation.
  */
 public interface PhotoAnalyzer {
     boolean isConfigured();

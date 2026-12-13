@@ -36,14 +36,15 @@ Test-only edge cases sit in `backend/src/test/resources/scenarios/`. Add a scena
 | `ExerciseCatalogTest` | One exercise per region for each split, filtered by the equipment you tick, swaps |
 | `ApiTest` | Splits and equipment filtering, unknown foods flagged, edited items saved as typed, watch burn checks, set numbering |
 | `AccessTokenTest` | Requests without the passcode get 401 once `ONANDON_ACCESS_TOKEN` is set |
-| `ClaudePhotoAnalyzerTest` | Photo estimates with Claude mocked: one number per item, rounded **up**, typed notes passed on, no food gives a reason, unsupported or oversized pictures refused without calling Claude |
-| `PhotoApiTest` | The photo endpoint turns Claude's items into editable ingredient lines, and returns errors as a readable note |
-| `ClaudeWiringTest` | A key in `ANTHROPIC_API_KEY` switches the Claude estimator on; no key keeps it off |
+| `VisionPhotoAnalyzerTest` | Photo estimates with the model mocked: one number per item, rounded **up**, typed notes passed on, no food gives a reason, unsupported or oversized pictures refused without calling the model |
+| `PhotoApiTest` | The photo endpoint turns the model's items into editable ingredient lines, and returns errors as a readable note |
+| `PhotoEstimateWiringTest` | A key in `ANTHROPIC_API_KEY` plus `PHOTO_ESTIMATE_MODEL` switches the photo estimator on; missing either keeps it off |
+| `PhotoEstimateKeyWithoutModelTest` | A key without `PHOTO_ESTIMATE_MODEL` keeps photos off instead of guessing a model |
 | `HostingTest` | `/api/health` needs no passcode; the GitHub Pages origin gets CORS headers (also on a 401); other origins are refused |
 | `DatabaseUrlTest` | A Neon `postgresql://user:pass@host/db` string becomes a JDBC URL with `sslmode=require` |
 | `DevScenarioTest` | The five sample days above, end to end |
 
-No test calls the real Claude API or needs a key.
+No test calls the real API or needs a key.
 
 ## 3. Frontend tests
 
