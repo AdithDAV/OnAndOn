@@ -1,0 +1,24 @@
+# Personal body stats: never commit
+personal-stats.local.json
+*.local.json
+.env
+.env.*
+!.env.example
+
+# Local data
+/data/
+backend/data/
+
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/coverage/
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+backend/src/main/resources/static/

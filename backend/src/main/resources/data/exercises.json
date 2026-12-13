@@ -1,0 +1,886 @@
+[
+ {
+  "id": "incline-db-press",
+  "name": "Incline Dumbbell Press",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Upper chest",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Bench at 30°, not steeper",
+   "Shoulder blades pinned back and down",
+   "Lower to upper chest, elbows ~45° from torso",
+   "Press up and slightly in without clanking the bells"
+  ],
+  "feelIt": "Upper chest just under the collarbone; not the front of the shoulder"
+ },
+ {
+  "id": "incline-smith-press",
+  "name": "Incline Smith Press",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Upper chest",
+  "equipment": "SMITH",
+  "cues": [
+   "Bench at 30°, bar lines up with upper chest",
+   "Retract shoulder blades before unracking",
+   "Touch lightly high on the chest, drive up"
+  ],
+  "feelIt": "Upper chest near the collarbone"
+ },
+ {
+  "id": "low-to-high-cable-fly",
+  "name": "Low-to-High Cable Fly",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Upper chest",
+  "equipment": "CABLE",
+  "cues": [
+   "Pulleys at the lowest setting",
+   "Soft bend in the elbows, keep it fixed",
+   "Sweep up to eye level, hands meet in front"
+  ],
+  "feelIt": "Upper inner chest squeezing at the top"
+ },
+ {
+  "id": "flat-bb-bench",
+  "name": "Flat Barbell Bench Press",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Mid chest",
+  "equipment": "BARBELL",
+  "cues": [
+   "Feet planted, slight arch, shoulder blades squeezed",
+   "Grip just wider than shoulders",
+   "Bar touches mid/low chest, elbows ~45-60°",
+   "Press back up over the shoulders"
+  ],
+  "feelIt": "Middle of the chest; triceps help at lockout"
+ },
+ {
+  "id": "flat-db-press",
+  "name": "Flat Dumbbell Press",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Mid chest",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Shoulder blades pinned",
+   "Lower until you feel a deep chest stretch",
+   "Press up in a slight arc"
+  ],
+  "feelIt": "Middle of the chest, stretch at the bottom"
+ },
+ {
+  "id": "chest-press-machine",
+  "name": "Seated Chest Press",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Mid chest",
+  "equipment": "MACHINE",
+  "cues": [
+   "Seat so handles line up with mid chest",
+   "Chest up, back against the pad",
+   "Push without letting shoulders roll forward"
+  ],
+  "feelIt": "Middle chest",
+  "machine": "Chest press"
+ },
+ {
+  "id": "pec-deck",
+  "name": "Pec Deck Fly",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Mid chest",
+  "equipment": "MACHINE",
+  "cues": [
+   "Handles at chest height",
+   "Slight elbow bend, lead with the elbows",
+   "Squeeze for a second when hands meet"
+  ],
+  "feelIt": "Inner and middle chest",
+  "machine": "Pec deck"
+ },
+ {
+  "id": "push-up",
+  "name": "Push-Up",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Mid chest",
+  "equipment": "BODYWEIGHT",
+  "cues": [
+   "Hands just wider than shoulders",
+   "Body in one line, glutes tight",
+   "Chest to an inch above the floor"
+  ],
+  "feelIt": "Chest and a little triceps"
+ },
+ {
+  "id": "dips-chest",
+  "name": "Chest Dips (lean forward)",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Lower chest",
+  "equipment": "BODYWEIGHT",
+  "cues": [
+   "Lean torso forward ~30°",
+   "Elbows flare slightly",
+   "Go down until shoulders are just below elbows"
+  ],
+  "feelIt": "Lower outer chest"
+ },
+ {
+  "id": "decline-db-press",
+  "name": "Decline Dumbbell Press",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Lower chest",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Bench slightly declined, feet hooked",
+   "Lower to lower chest",
+   "Press up and together"
+  ],
+  "feelIt": "Lower edge of the chest"
+ },
+ {
+  "id": "high-to-low-cable-fly",
+  "name": "High-to-Low Cable Fly",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "chest",
+  "region": "Lower chest",
+  "equipment": "CABLE",
+  "cues": [
+   "Pulleys high",
+   "Step forward, slight lean",
+   "Bring hands down and together toward hips"
+  ],
+  "feelIt": "Lower chest along the bottom edge"
+ },
+ {
+  "id": "incline-db-curl",
+  "name": "Incline Dumbbell Curl",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "biceps",
+  "region": "Biceps – long head",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Bench at 45-60°, arms hang straight down",
+   "Keep elbows behind the body",
+   "Curl without swinging, slow on the way down"
+  ],
+  "feelIt": "Outer biceps with a strong stretch at the bottom"
+ },
+ {
+  "id": "bayesian-cable-curl",
+  "name": "Bayesian Cable Curl",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "biceps",
+  "region": "Biceps – long head",
+  "equipment": "CABLE",
+  "cues": [
+   "Face away from a low pulley",
+   "Arm slightly behind you",
+   "Curl, keeping the elbow still"
+  ],
+  "feelIt": "Long head (outer biceps), stretch near the shoulder"
+ },
+ {
+  "id": "bb-curl",
+  "name": "Barbell Curl",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "biceps",
+  "region": "Biceps – short head",
+  "equipment": "BARBELL",
+  "cues": [
+   "Shoulder-width grip",
+   "Elbows pinned to your sides",
+   "No hip swing; control the lowering"
+  ],
+  "feelIt": "Whole biceps, especially the inner part"
+ },
+ {
+  "id": "preacher-curl",
+  "name": "Preacher Curl Machine",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "biceps",
+  "region": "Biceps – short head",
+  "equipment": "MACHINE",
+  "cues": [
+   "Armpits snug on the pad",
+   "Full stretch without locking hard",
+   "Squeeze at the top"
+  ],
+  "feelIt": "Inner biceps near the elbow",
+  "machine": "Preacher curl"
+ },
+ {
+  "id": "spider-curl",
+  "name": "Dumbbell Spider Curl",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "biceps",
+  "region": "Biceps – short head",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Chest on an incline bench",
+   "Arms hang straight down",
+   "Curl up and squeeze hard"
+  ],
+  "feelIt": "Inner biceps peak"
+ },
+ {
+  "id": "hammer-curl",
+  "name": "Hammer Curl",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "biceps",
+  "region": "Brachialis",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Palms face each other the whole rep",
+   "Elbows still",
+   "Lift to shoulder, lower slowly"
+  ],
+  "feelIt": "Outer arm between biceps and triceps, and forearm"
+ },
+ {
+  "id": "rope-hammer-curl",
+  "name": "Cable Rope Hammer Curl",
+  "split": "CHEST_BICEPS",
+  "muscleGroup": "biceps",
+  "region": "Brachialis",
+  "equipment": "CABLE",
+  "cues": [
+   "Rope on low pulley, neutral grip",
+   "Elbows at your sides",
+   "Pull the rope ends toward your shoulders"
+  ],
+  "feelIt": "Brachialis on the outside of the upper arm"
+ },
+ {
+  "id": "lat-pulldown",
+  "name": "Lat Pulldown",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Lats",
+  "equipment": "CABLE",
+  "cues": [
+   "Grip just outside shoulders",
+   "Lean back slightly, chest up",
+   "Pull elbows down to your sides, bar to upper chest"
+  ],
+  "feelIt": "Sides of the back under the armpits",
+  "machine": "Lat pulldown"
+ },
+ {
+  "id": "pull-up",
+  "name": "Pull-Up",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Lats",
+  "equipment": "BODYWEIGHT",
+  "cues": [
+   "Start from a dead hang",
+   "Drive elbows down toward the hips",
+   "Chin over bar, lower under control"
+  ],
+  "feelIt": "Lats along the sides of the back"
+ },
+ {
+  "id": "single-arm-db-row",
+  "name": "Single-Arm Dumbbell Row",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Lats",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Hand and knee on the bench, flat back",
+   "Pull the dumbbell toward your hip",
+   "Let it stretch forward at the bottom"
+  ],
+  "feelIt": "Lat on the working side, low by the hip"
+ },
+ {
+  "id": "seated-cable-row",
+  "name": "Seated Cable Row",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Mid back",
+  "equipment": "CABLE",
+  "cues": [
+   "Chest tall, slight knee bend",
+   "Pull handle to the belly button",
+   "Squeeze shoulder blades together, then reach forward"
+  ],
+  "feelIt": "Between the shoulder blades",
+  "machine": "Seated row"
+ },
+ {
+  "id": "bb-row",
+  "name": "Barbell Bent-Over Row",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Mid back",
+  "equipment": "BARBELL",
+  "cues": [
+   "Hinge to ~45°, flat back",
+   "Pull bar to lower ribs",
+   "No jerking with the hips"
+  ],
+  "feelIt": "Middle back and rear shoulders"
+ },
+ {
+  "id": "smith-row",
+  "name": "Smith Machine Row",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Mid back",
+  "equipment": "SMITH",
+  "cues": [
+   "Hinge forward with a flat back",
+   "Pull bar to lower chest",
+   "Pause and squeeze shoulder blades"
+  ],
+  "feelIt": "Middle back between the shoulder blades"
+ },
+ {
+  "id": "chest-supported-row",
+  "name": "Chest-Supported Row Machine",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Mid back",
+  "equipment": "MACHINE",
+  "cues": [
+   "Chest on the pad",
+   "Pull elbows back past the torso",
+   "Control the return"
+  ],
+  "feelIt": "Mid back and rhomboids",
+  "machine": "Chest-supported row"
+ },
+ {
+  "id": "back-extension",
+  "name": "Back Extension",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Lower back",
+  "equipment": "BODYWEIGHT",
+  "cues": [
+   "Pad just below the hips",
+   "Lower with a neutral spine",
+   "Rise until body is in a straight line, no over-arching"
+  ],
+  "feelIt": "Lower back and glutes"
+ },
+ {
+  "id": "bb-rdl-back",
+  "name": "Barbell Romanian Deadlift",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "back",
+  "region": "Lower back",
+  "equipment": "BARBELL",
+  "cues": [
+   "Soft knees, push hips back",
+   "Bar slides down the thighs",
+   "Stop when the back wants to round"
+  ],
+  "feelIt": "Lower back and hamstrings"
+ },
+ {
+  "id": "overhead-cable-ext",
+  "name": "Overhead Cable Triceps Extension",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "triceps",
+  "region": "Triceps – long head",
+  "equipment": "CABLE",
+  "cues": [
+   "Face away from the pulley, rope behind head",
+   "Elbows point forward and stay still",
+   "Extend fully and squeeze"
+  ],
+  "feelIt": "Back of the upper arm, deep stretch near the armpit"
+ },
+ {
+  "id": "db-overhead-ext",
+  "name": "Seated Dumbbell Overhead Extension",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "triceps",
+  "region": "Triceps – long head",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Hold one dumbbell with both hands overhead",
+   "Lower behind the head, elbows in",
+   "Press back up"
+  ],
+  "feelIt": "Long head along the back of the arm"
+ },
+ {
+  "id": "skull-crusher",
+  "name": "EZ-Bar Skull Crusher",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "triceps",
+  "region": "Triceps – long head",
+  "equipment": "BARBELL",
+  "cues": [
+   "Lie flat, bar over the forehead",
+   "Only the forearms move",
+   "Lower toward the top of the head"
+  ],
+  "feelIt": "Back of the upper arm"
+ },
+ {
+  "id": "rope-pushdown",
+  "name": "Rope Pushdown",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "triceps",
+  "region": "Triceps – lateral head",
+  "equipment": "CABLE",
+  "cues": [
+   "Elbows tucked at your sides",
+   "Push down and spread the rope at the bottom",
+   "Slow on the way up"
+  ],
+  "feelIt": "Outer part of the back of the arm"
+ },
+ {
+  "id": "dips-triceps",
+  "name": "Bench / Bar Dips (upright)",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "triceps",
+  "region": "Triceps – lateral head",
+  "equipment": "BODYWEIGHT",
+  "cues": [
+   "Stay upright",
+   "Elbows point back, not out",
+   "Lower to ~90° at the elbow"
+  ],
+  "feelIt": "Triceps, outer part"
+ },
+ {
+  "id": "smith-close-grip",
+  "name": "Smith Close-Grip Press",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "triceps",
+  "region": "Triceps – lateral head",
+  "equipment": "SMITH",
+  "cues": [
+   "Hands shoulder-width",
+   "Elbows tucked",
+   "Lower to lower chest, press up"
+  ],
+  "feelIt": "Triceps more than chest"
+ },
+ {
+  "id": "triceps-press-machine",
+  "name": "Triceps Press Machine",
+  "split": "BACK_TRICEPS",
+  "muscleGroup": "triceps",
+  "region": "Triceps – lateral head",
+  "equipment": "MACHINE",
+  "cues": [
+   "Seat so elbows line up with the pivot",
+   "Push down to full lockout",
+   "Control up"
+  ],
+  "feelIt": "Outer triceps",
+  "machine": "Triceps press"
+ },
+ {
+  "id": "db-shoulder-press",
+  "name": "Seated Dumbbell Shoulder Press",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Front delts",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Back on a near-upright bench",
+   "Start with bells at ear height",
+   "Press up without flaring ribs"
+  ],
+  "feelIt": "Front of the shoulders"
+ },
+ {
+  "id": "bb-ohp",
+  "name": "Standing Barbell Overhead Press",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Front delts",
+  "equipment": "BARBELL",
+  "cues": [
+   "Glutes and abs tight",
+   "Bar starts at upper chest",
+   "Head moves back, bar goes straight up"
+  ],
+  "feelIt": "Front delts and upper chest"
+ },
+ {
+  "id": "shoulder-press-machine",
+  "name": "Shoulder Press Machine",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Front delts",
+  "equipment": "MACHINE",
+  "cues": [
+   "Handles at shoulder level",
+   "Back flat on the pad",
+   "Press without locking out hard"
+  ],
+  "feelIt": "Front of the shoulders",
+  "machine": "Shoulder press"
+ },
+ {
+  "id": "smith-ohp",
+  "name": "Seated Smith Shoulder Press",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Front delts",
+  "equipment": "SMITH",
+  "cues": [
+   "Bench under the bar",
+   "Lower to chin level",
+   "Press straight up"
+  ],
+  "feelIt": "Front delts"
+ },
+ {
+  "id": "db-lateral-raise",
+  "name": "Dumbbell Lateral Raise",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Side delts",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Slight forward lean",
+   "Lead with the elbows, not the hands",
+   "Raise to shoulder height, lower slowly"
+  ],
+  "feelIt": "Outside of the shoulder, not the traps"
+ },
+ {
+  "id": "cable-lateral-raise",
+  "name": "Cable Lateral Raise",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Side delts",
+  "equipment": "CABLE",
+  "cues": [
+   "Low pulley, cable crosses in front of the body",
+   "Raise out to the side to shoulder height",
+   "Constant tension, no swinging"
+  ],
+  "feelIt": "Side delt, burning on the outer shoulder"
+ },
+ {
+  "id": "lateral-raise-machine",
+  "name": "Lateral Raise Machine",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Side delts",
+  "equipment": "MACHINE",
+  "cues": [
+   "Pads on the outer elbows",
+   "Raise to shoulder height",
+   "Pause at top"
+  ],
+  "feelIt": "Side of the shoulder",
+  "machine": "Lateral raise"
+ },
+ {
+  "id": "reverse-pec-deck",
+  "name": "Reverse Pec Deck",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Rear delts",
+  "equipment": "MACHINE",
+  "cues": [
+   "Chest on the pad, handles at shoulder height",
+   "Arms nearly straight",
+   "Sweep back, squeeze rear shoulders"
+  ],
+  "feelIt": "Back of the shoulders",
+  "machine": "Pec deck"
+ },
+ {
+  "id": "face-pull",
+  "name": "Cable Face Pull",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Rear delts",
+  "equipment": "CABLE",
+  "cues": [
+   "Rope at upper-chest to face height",
+   "Pull toward your forehead, elbows high",
+   "Rotate hands back at the end"
+  ],
+  "feelIt": "Rear delts and upper back"
+ },
+ {
+  "id": "db-rear-fly",
+  "name": "Bent-Over Dumbbell Rear Fly",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Rear delts",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Hinge forward, flat back",
+   "Raise arms out wide, slight elbow bend",
+   "Don't squeeze shoulder blades too hard"
+  ],
+  "feelIt": "Back of the shoulders"
+ },
+ {
+  "id": "db-shrug",
+  "name": "Dumbbell Shrug",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Traps",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Stand tall, arms straight",
+   "Shrug straight up to the ears",
+   "Hold one second, lower slowly"
+  ],
+  "feelIt": "Upper traps at the base of the neck"
+ },
+ {
+  "id": "bb-shrug",
+  "name": "Barbell Shrug",
+  "split": "SHOULDERS",
+  "muscleGroup": "shoulders",
+  "region": "Traps",
+  "equipment": "BARBELL",
+  "cues": [
+   "Shoulder-width grip",
+   "Lift shoulders straight up",
+   "No rolling"
+  ],
+  "feelIt": "Upper traps"
+ },
+ {
+  "id": "bb-back-squat",
+  "name": "Barbell Back Squat",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Quads",
+  "equipment": "BARBELL",
+  "cues": [
+   "Bar on upper back, brace hard",
+   "Knees track over toes",
+   "Hips to at least knee height, stand up through mid-foot"
+  ],
+  "feelIt": "Front of the thighs and glutes"
+ },
+ {
+  "id": "leg-press",
+  "name": "Leg Press",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Quads",
+  "equipment": "MACHINE",
+  "cues": [
+   "Feet shoulder-width, mid-platform",
+   "Lower until knees are ~90° without the low back lifting",
+   "Press through the whole foot, don't lock knees"
+  ],
+  "feelIt": "Front of the thighs",
+  "machine": "Leg press"
+ },
+ {
+  "id": "leg-extension",
+  "name": "Leg Extension",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Quads",
+  "equipment": "MACHINE",
+  "cues": [
+   "Knee lines up with the machine pivot",
+   "Kick up and squeeze",
+   "Lower under control"
+  ],
+  "feelIt": "Quads just above the knee",
+  "machine": "Leg extension"
+ },
+ {
+  "id": "goblet-squat",
+  "name": "Dumbbell Goblet Squat",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Quads",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Hold dumbbell at the chest",
+   "Elbows inside the knees at the bottom",
+   "Chest up, drive up"
+  ],
+  "feelIt": "Quads and glutes"
+ },
+ {
+  "id": "smith-squat",
+  "name": "Smith Machine Squat",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Quads",
+  "equipment": "SMITH",
+  "cues": [
+   "Feet slightly in front of the bar",
+   "Sit down between your heels",
+   "Drive up"
+  ],
+  "feelIt": "Quads"
+ },
+ {
+  "id": "lying-leg-curl",
+  "name": "Lying Leg Curl",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Hamstrings",
+  "equipment": "MACHINE",
+  "cues": [
+   "Pad just above the heels",
+   "Hips pressed into the bench",
+   "Curl up, lower slowly"
+  ],
+  "feelIt": "Back of the thighs",
+  "machine": "Leg curl"
+ },
+ {
+  "id": "db-rdl",
+  "name": "Dumbbell Romanian Deadlift",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Hamstrings",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Soft knees, push hips back",
+   "Dumbbells close to the legs",
+   "Feel the stretch, then stand up by squeezing glutes"
+  ],
+  "feelIt": "Hamstrings, stretching behind the thighs"
+ },
+ {
+  "id": "bb-rdl",
+  "name": "Barbell Romanian Deadlift",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Hamstrings",
+  "equipment": "BARBELL",
+  "cues": [
+   "Hips back, flat back",
+   "Bar close to the thighs",
+   "Stop at mid-shin or when the back wants to round"
+  ],
+  "feelIt": "Hamstrings and glutes"
+ },
+ {
+  "id": "hip-thrust",
+  "name": "Barbell Hip Thrust",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Glutes",
+  "equipment": "BARBELL",
+  "cues": [
+   "Upper back on bench, bar over hips",
+   "Chin tucked",
+   "Drive hips up, squeeze glutes at top"
+  ],
+  "feelIt": "Glutes, not the lower back"
+ },
+ {
+  "id": "bulgarian-split-squat",
+  "name": "Dumbbell Bulgarian Split Squat",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Glutes",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Rear foot on bench",
+   "Slight forward lean for glutes",
+   "Lower straight down, push through front heel"
+  ],
+  "feelIt": "Glute and quad of the front leg"
+ },
+ {
+  "id": "cable-kickback",
+  "name": "Cable Glute Kickback",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Glutes",
+  "equipment": "CABLE",
+  "cues": [
+   "Ankle strap on low pulley",
+   "Slight forward lean",
+   "Kick back and up, squeeze glute"
+  ],
+  "feelIt": "Glute of the working leg"
+ },
+ {
+  "id": "glute-bridge",
+  "name": "Glute Bridge",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Glutes",
+  "equipment": "BODYWEIGHT",
+  "cues": [
+   "Feet flat, close to the hips",
+   "Drive up through heels",
+   "Pause and squeeze at top"
+  ],
+  "feelIt": "Glutes"
+ },
+ {
+  "id": "standing-calf-raise",
+  "name": "Standing Calf Raise",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Calves",
+  "equipment": "MACHINE",
+  "cues": [
+   "Balls of the feet on the edge",
+   "Full stretch at the bottom",
+   "Rise as high as possible, pause"
+  ],
+  "feelIt": "Calves",
+  "machine": "Calf raise"
+ },
+ {
+  "id": "bw-calf-raise",
+  "name": "Single-Leg Calf Raise",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Calves",
+  "equipment": "BODYWEIGHT",
+  "cues": [
+   "Stand on a step on one foot",
+   "Lower heel all the way",
+   "Rise to tiptoe, hold a second"
+  ],
+  "feelIt": "Calf of the working leg"
+ },
+ {
+  "id": "db-calf-raise",
+  "name": "Dumbbell Calf Raise",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Calves",
+  "equipment": "DUMBBELL",
+  "cues": [
+   "Dumbbells at your sides",
+   "Balls of feet on a plate or step",
+   "Full range, slow"
+  ],
+  "feelIt": "Calves"
+ },
+ {
+  "id": "smith-calf-raise",
+  "name": "Smith Calf Raise",
+  "split": "LEGS",
+  "muscleGroup": "legs",
+  "region": "Calves",
+  "equipment": "SMITH",
+  "cues": [
+   "Bar on the upper back",
+   "Balls of the feet on a plate",
+   "Up high, slow down"
+  ],
+  "feelIt": "Calves"
+ }
+]

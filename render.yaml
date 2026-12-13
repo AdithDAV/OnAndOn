@@ -1,0 +1,20 @@
+# Render Blueprint: free web service built from the Dockerfile.
+# Free instances sleep after ~15 min idle (first request then takes ~1 min) and their disk is
+# wiped on every deploy/restart, so point SPRING_DATASOURCE_* at a free hosted Postgres to keep data.
+services:
+  - type: web
+    name: onandon
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/splits
+    envVars:
+      - key: ONANDON_ACCESS_TOKEN
+        generateValue: true
+      - key: PERSONAL_STATS_FILE
+        value: /etc/secrets/personal-stats.local.json
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false

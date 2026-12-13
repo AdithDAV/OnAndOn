@@ -1,0 +1,72 @@
+{
+ "name": "shoulders-low-protein",
+ "description": "Shoulder day in a deficit but protein well under target",
+ "dayOffset": -2,
+ "meals": [
+  {
+   "name": "Breakfast",
+   "ingredients": "2 whole wheat bread\n20g peanut butter\n1 banana\n250ml orange juice"
+  },
+  {
+   "name": "Lunch",
+   "ingredients": "300g pasta\n50g cheddar cheese\n100g mixed salad"
+  },
+  {
+   "name": "Snack",
+   "ingredients": "1 apple\n40g dark chocolate"
+  },
+  {
+   "name": "Dinner",
+   "ingredients": "250g fried rice"
+  }
+ ],
+ "burn": {
+  "totalBurn": 2700,
+  "activeBurn": 600
+ },
+ "workout": {
+  "split": "SHOULDERS",
+  "sets": [
+   {
+    "exerciseId": "db-shoulder-press",
+    "reps": 10,
+    "weight": 22,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "db-shoulder-press",
+    "reps": 8,
+    "weight": 22,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "cable-lateral-raise",
+    "reps": 15,
+    "weight": 5,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "cable-lateral-raise",
+    "reps": 14,
+    "weight": 5,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "face-pull",
+    "reps": 15,
+    "weight": 20,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "db-shrug",
+    "reps": 12,
+    "weight": 32,
+    "unit": "kg"
+   }
+  ]
+ },
+ "expect": {
+  "verdict": "BAD",
+  "balanceType": "DEFICIT"
+ }
+}

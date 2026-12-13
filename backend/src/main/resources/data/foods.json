@@ -1,0 +1,805 @@
+[
+ {
+  "name": "chicken breast",
+  "aliases": [
+   "chicken",
+   "grilled chicken"
+  ],
+  "kcalMin": 165,
+  "kcalMax": 165,
+  "protein": 31,
+  "carbs": 0,
+  "fat": 3.6,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "chicken thigh",
+  "aliases": [
+   "thigh"
+  ],
+  "kcalMin": 209,
+  "kcalMax": 209,
+  "protein": 26,
+  "carbs": 0,
+  "fat": 10.9,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "egg",
+  "aliases": [
+   "eggs",
+   "boiled egg",
+   "whole egg"
+  ],
+  "kcalMin": 143,
+  "kcalMax": 143,
+  "protein": 12.6,
+  "carbs": 0.7,
+  "fat": 9.5,
+  "fiber": 0,
+  "addedSugar": 0,
+  "unitGrams": 50
+ },
+ {
+  "name": "egg white",
+  "aliases": [
+   "egg whites"
+  ],
+  "kcalMin": 52,
+  "kcalMax": 52,
+  "protein": 10.9,
+  "carbs": 0.7,
+  "fat": 0.2,
+  "fiber": 0,
+  "addedSugar": 0,
+  "unitGrams": 33
+ },
+ {
+  "name": "salmon",
+  "aliases": [
+   "salmon fillet"
+  ],
+  "kcalMin": 206,
+  "kcalMax": 206,
+  "protein": 22.1,
+  "carbs": 0,
+  "fat": 12.4,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "tuna",
+  "aliases": [
+   "canned tuna",
+   "tuna in water"
+  ],
+  "kcalMin": 116,
+  "kcalMax": 116,
+  "protein": 25.5,
+  "carbs": 0,
+  "fat": 0.8,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "shrimp",
+  "aliases": [
+   "prawns",
+   "prawn"
+  ],
+  "kcalMin": 99,
+  "kcalMax": 99,
+  "protein": 24,
+  "carbs": 0.2,
+  "fat": 0.3,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "ground beef",
+  "aliases": [
+   "beef mince",
+   "minced beef",
+   "beef"
+  ],
+  "kcalMin": 250,
+  "kcalMax": 250,
+  "protein": 26,
+  "carbs": 0,
+  "fat": 15,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "steak",
+  "aliases": [
+   "sirloin"
+  ],
+  "kcalMin": 206,
+  "kcalMax": 206,
+  "protein": 29,
+  "carbs": 0,
+  "fat": 9,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "turkey breast",
+  "aliases": [
+   "turkey"
+  ],
+  "kcalMin": 135,
+  "kcalMax": 135,
+  "protein": 30,
+  "carbs": 0,
+  "fat": 1,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "tofu",
+  "aliases": [
+   "firm tofu"
+  ],
+  "kcalMin": 144,
+  "kcalMax": 144,
+  "protein": 17.3,
+  "carbs": 2.8,
+  "fat": 8.7,
+  "fiber": 2.3,
+  "addedSugar": 0
+ },
+ {
+  "name": "paneer",
+  "aliases": [],
+  "kcalMin": 265,
+  "kcalMax": 265,
+  "protein": 18.3,
+  "carbs": 1.2,
+  "fat": 20.8,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "greek yogurt",
+  "aliases": [
+   "greek yoghurt",
+   "nonfat greek yogurt"
+  ],
+  "kcalMin": 59,
+  "kcalMax": 59,
+  "protein": 10.2,
+  "carbs": 3.6,
+  "fat": 0.4,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "yogurt",
+  "aliases": [
+   "curd",
+   "dahi",
+   "yoghurt"
+  ],
+  "kcalMin": 61,
+  "kcalMax": 61,
+  "protein": 3.5,
+  "carbs": 4.7,
+  "fat": 3.3,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "whole milk",
+  "aliases": [
+   "milk"
+  ],
+  "kcalMin": 61,
+  "kcalMax": 61,
+  "protein": 3.2,
+  "carbs": 4.8,
+  "fat": 3.3,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "cheddar cheese",
+  "aliases": [
+   "cheese",
+   "cheddar"
+  ],
+  "kcalMin": 403,
+  "kcalMax": 403,
+  "protein": 25,
+  "carbs": 1.3,
+  "fat": 33,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "cottage cheese",
+  "aliases": [],
+  "kcalMin": 98,
+  "kcalMax": 98,
+  "protein": 11.1,
+  "carbs": 3.4,
+  "fat": 4.3,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "whey protein",
+  "aliases": [
+   "whey",
+   "protein powder",
+   "scoop whey"
+  ],
+  "kcalMin": 400,
+  "kcalMax": 400,
+  "protein": 80,
+  "carbs": 8,
+  "fat": 6,
+  "fiber": 0,
+  "addedSugar": 2,
+  "unitGrams": 30
+ },
+ {
+  "name": "white rice",
+  "aliases": [
+   "rice",
+   "cooked rice",
+   "basmati rice"
+  ],
+  "kcalMin": 130,
+  "kcalMax": 130,
+  "protein": 2.7,
+  "carbs": 28.2,
+  "fat": 0.3,
+  "fiber": 0.4,
+  "addedSugar": 0
+ },
+ {
+  "name": "brown rice",
+  "aliases": [],
+  "kcalMin": 123,
+  "kcalMax": 123,
+  "protein": 2.7,
+  "carbs": 25.6,
+  "fat": 1,
+  "fiber": 1.6,
+  "addedSugar": 0
+ },
+ {
+  "name": "oats",
+  "aliases": [
+   "rolled oats",
+   "oatmeal"
+  ],
+  "kcalMin": 389,
+  "kcalMax": 389,
+  "protein": 16.9,
+  "carbs": 66.3,
+  "fat": 6.9,
+  "fiber": 10.6,
+  "addedSugar": 0
+ },
+ {
+  "name": "pasta",
+  "aliases": [
+   "spaghetti",
+   "cooked pasta"
+  ],
+  "kcalMin": 158,
+  "kcalMax": 158,
+  "protein": 5.8,
+  "carbs": 30.9,
+  "fat": 0.9,
+  "fiber": 1.8,
+  "addedSugar": 0
+ },
+ {
+  "name": "whole wheat bread",
+  "aliases": [
+   "bread",
+   "toast",
+   "wheat bread"
+  ],
+  "kcalMin": 252,
+  "kcalMax": 252,
+  "protein": 12.4,
+  "carbs": 42.7,
+  "fat": 3.5,
+  "fiber": 6,
+  "addedSugar": 5,
+  "unitGrams": 32
+ },
+ {
+  "name": "chapati",
+  "aliases": [
+   "roti",
+   "chapatti"
+  ],
+  "kcalMin": 297,
+  "kcalMax": 297,
+  "protein": 9.8,
+  "carbs": 46.4,
+  "fat": 9.2,
+  "fiber": 4.9,
+  "addedSugar": 0,
+  "unitGrams": 40
+ },
+ {
+  "name": "potato",
+  "aliases": [
+   "potatoes",
+   "boiled potato"
+  ],
+  "kcalMin": 87,
+  "kcalMax": 87,
+  "protein": 1.9,
+  "carbs": 20.1,
+  "fat": 0.1,
+  "fiber": 1.8,
+  "addedSugar": 0
+ },
+ {
+  "name": "sweet potato",
+  "aliases": [
+   "sweet potatoes"
+  ],
+  "kcalMin": 90,
+  "kcalMax": 90,
+  "protein": 2,
+  "carbs": 20.7,
+  "fat": 0.2,
+  "fiber": 3.3,
+  "addedSugar": 0
+ },
+ {
+  "name": "quinoa",
+  "aliases": [],
+  "kcalMin": 120,
+  "kcalMax": 120,
+  "protein": 4.4,
+  "carbs": 21.3,
+  "fat": 1.9,
+  "fiber": 2.8,
+  "addedSugar": 0
+ },
+ {
+  "name": "lentils",
+  "aliases": [
+   "dal",
+   "daal",
+   "cooked lentils"
+  ],
+  "kcalMin": 116,
+  "kcalMax": 116,
+  "protein": 9,
+  "carbs": 20.1,
+  "fat": 0.4,
+  "fiber": 7.9,
+  "addedSugar": 0
+ },
+ {
+  "name": "black beans",
+  "aliases": [
+   "beans"
+  ],
+  "kcalMin": 132,
+  "kcalMax": 132,
+  "protein": 8.9,
+  "carbs": 23.7,
+  "fat": 0.5,
+  "fiber": 8.7,
+  "addedSugar": 0
+ },
+ {
+  "name": "chickpeas",
+  "aliases": [
+   "chana",
+   "garbanzo"
+  ],
+  "kcalMin": 164,
+  "kcalMax": 164,
+  "protein": 8.9,
+  "carbs": 27.4,
+  "fat": 2.6,
+  "fiber": 7.6,
+  "addedSugar": 0
+ },
+ {
+  "name": "broccoli",
+  "aliases": [],
+  "kcalMin": 34,
+  "kcalMax": 34,
+  "protein": 2.8,
+  "carbs": 6.6,
+  "fat": 0.4,
+  "fiber": 2.6,
+  "addedSugar": 0
+ },
+ {
+  "name": "spinach",
+  "aliases": [],
+  "kcalMin": 23,
+  "kcalMax": 23,
+  "protein": 2.9,
+  "carbs": 3.6,
+  "fat": 0.4,
+  "fiber": 2.2,
+  "addedSugar": 0
+ },
+ {
+  "name": "mixed salad",
+  "aliases": [
+   "salad",
+   "lettuce",
+   "greens"
+  ],
+  "kcalMin": 17,
+  "kcalMax": 17,
+  "protein": 1.2,
+  "carbs": 3.3,
+  "fat": 0.2,
+  "fiber": 2.1,
+  "addedSugar": 0
+ },
+ {
+  "name": "carrot",
+  "aliases": [
+   "carrots"
+  ],
+  "kcalMin": 41,
+  "kcalMax": 41,
+  "protein": 0.9,
+  "carbs": 9.6,
+  "fat": 0.2,
+  "fiber": 2.8,
+  "addedSugar": 0,
+  "unitGrams": 61
+ },
+ {
+  "name": "tomato",
+  "aliases": [
+   "tomatoes"
+  ],
+  "kcalMin": 18,
+  "kcalMax": 18,
+  "protein": 0.9,
+  "carbs": 3.9,
+  "fat": 0.2,
+  "fiber": 1.2,
+  "addedSugar": 0,
+  "unitGrams": 123
+ },
+ {
+  "name": "cucumber",
+  "aliases": [],
+  "kcalMin": 15,
+  "kcalMax": 15,
+  "protein": 0.7,
+  "carbs": 3.6,
+  "fat": 0.1,
+  "fiber": 0.5,
+  "addedSugar": 0
+ },
+ {
+  "name": "onion",
+  "aliases": [
+   "onions"
+  ],
+  "kcalMin": 40,
+  "kcalMax": 40,
+  "protein": 1.1,
+  "carbs": 9.3,
+  "fat": 0.1,
+  "fiber": 1.7,
+  "addedSugar": 0,
+  "unitGrams": 110
+ },
+ {
+  "name": "banana",
+  "aliases": [
+   "bananas"
+  ],
+  "kcalMin": 89,
+  "kcalMax": 89,
+  "protein": 1.1,
+  "carbs": 22.8,
+  "fat": 0.3,
+  "fiber": 2.6,
+  "addedSugar": 0,
+  "unitGrams": 118
+ },
+ {
+  "name": "apple",
+  "aliases": [
+   "apples"
+  ],
+  "kcalMin": 52,
+  "kcalMax": 52,
+  "protein": 0.3,
+  "carbs": 13.8,
+  "fat": 0.2,
+  "fiber": 2.4,
+  "addedSugar": 0,
+  "unitGrams": 182
+ },
+ {
+  "name": "orange",
+  "aliases": [
+   "oranges"
+  ],
+  "kcalMin": 47,
+  "kcalMax": 47,
+  "protein": 0.9,
+  "carbs": 11.8,
+  "fat": 0.1,
+  "fiber": 2.4,
+  "addedSugar": 0,
+  "unitGrams": 131
+ },
+ {
+  "name": "berries",
+  "aliases": [
+   "blueberries",
+   "strawberries",
+   "mixed berries"
+  ],
+  "kcalMin": 57,
+  "kcalMax": 57,
+  "protein": 0.7,
+  "carbs": 14.5,
+  "fat": 0.3,
+  "fiber": 2.4,
+  "addedSugar": 0
+ },
+ {
+  "name": "avocado",
+  "aliases": [],
+  "kcalMin": 160,
+  "kcalMax": 160,
+  "protein": 2,
+  "carbs": 8.5,
+  "fat": 14.7,
+  "fiber": 6.7,
+  "addedSugar": 0,
+  "unitGrams": 150
+ },
+ {
+  "name": "almonds",
+  "aliases": [
+   "almond"
+  ],
+  "kcalMin": 579,
+  "kcalMax": 579,
+  "protein": 21.2,
+  "carbs": 21.6,
+  "fat": 49.9,
+  "fiber": 12.5,
+  "addedSugar": 0
+ },
+ {
+  "name": "peanut butter",
+  "aliases": [
+   "pb"
+  ],
+  "kcalMin": 588,
+  "kcalMax": 588,
+  "protein": 25,
+  "carbs": 20,
+  "fat": 50,
+  "fiber": 6,
+  "addedSugar": 5
+ },
+ {
+  "name": "olive oil",
+  "aliases": [
+   "oil",
+   "cooking oil"
+  ],
+  "kcalMin": 884,
+  "kcalMax": 884,
+  "protein": 0,
+  "carbs": 0,
+  "fat": 100,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "butter",
+  "aliases": [
+   "ghee"
+  ],
+  "kcalMin": 717,
+  "kcalMax": 717,
+  "protein": 0.9,
+  "carbs": 0.1,
+  "fat": 81,
+  "fiber": 0,
+  "addedSugar": 0
+ },
+ {
+  "name": "honey",
+  "aliases": [],
+  "kcalMin": 304,
+  "kcalMax": 304,
+  "protein": 0.3,
+  "carbs": 82.4,
+  "fat": 0,
+  "fiber": 0.2,
+  "addedSugar": 82
+ },
+ {
+  "name": "sugar",
+  "aliases": [
+   "white sugar"
+  ],
+  "kcalMin": 387,
+  "kcalMax": 387,
+  "protein": 0,
+  "carbs": 100,
+  "fat": 0,
+  "fiber": 0,
+  "addedSugar": 100
+ },
+ {
+  "name": "orange juice",
+  "aliases": [
+   "juice"
+  ],
+  "kcalMin": 45,
+  "kcalMax": 45,
+  "protein": 0.7,
+  "carbs": 10.4,
+  "fat": 0.2,
+  "fiber": 0.2,
+  "addedSugar": 0
+ },
+ {
+  "name": "cola",
+  "aliases": [
+   "coke",
+   "soda",
+   "soft drink"
+  ],
+  "kcalMin": 42,
+  "kcalMax": 42,
+  "protein": 0,
+  "carbs": 10.6,
+  "fat": 0,
+  "fiber": 0,
+  "addedSugar": 10.6
+ },
+ {
+  "name": "dark chocolate",
+  "aliases": [
+   "chocolate"
+  ],
+  "kcalMin": 546,
+  "kcalMax": 546,
+  "protein": 4.9,
+  "carbs": 61,
+  "fat": 31,
+  "fiber": 7,
+  "addedSugar": 48
+ },
+ {
+  "name": "protein bar",
+  "aliases": [],
+  "kcalMin": 350,
+  "kcalMax": 400,
+  "protein": 30,
+  "carbs": 40,
+  "fat": 12,
+  "fiber": 5,
+  "addedSugar": 8,
+  "unitGrams": 60
+ },
+ {
+  "name": "pizza",
+  "aliases": [
+   "pizza slice"
+  ],
+  "kcalMin": 250,
+  "kcalMax": 300,
+  "protein": 11,
+  "carbs": 30,
+  "fat": 10,
+  "fiber": 2,
+  "addedSugar": 3,
+  "unitGrams": 107
+ },
+ {
+  "name": "burger",
+  "aliases": [
+   "hamburger",
+   "cheeseburger"
+  ],
+  "kcalMin": 250,
+  "kcalMax": 300,
+  "protein": 13,
+  "carbs": 24,
+  "fat": 12,
+  "fiber": 1.5,
+  "addedSugar": 4,
+  "unitGrams": 220
+ },
+ {
+  "name": "french fries",
+  "aliases": [
+   "fries",
+   "chips"
+  ],
+  "kcalMin": 312,
+  "kcalMax": 360,
+  "protein": 3.4,
+  "carbs": 41,
+  "fat": 15,
+  "fiber": 3.8,
+  "addedSugar": 0
+ },
+ {
+  "name": "fried rice",
+  "aliases": [],
+  "kcalMin": 160,
+  "kcalMax": 200,
+  "protein": 4.5,
+  "carbs": 25,
+  "fat": 5,
+  "fiber": 1,
+  "addedSugar": 1
+ },
+ {
+  "name": "biryani",
+  "aliases": [
+   "chicken biryani"
+  ],
+  "kcalMin": 150,
+  "kcalMax": 220,
+  "protein": 7,
+  "carbs": 20,
+  "fat": 5,
+  "fiber": 1,
+  "addedSugar": 0
+ },
+ {
+  "name": "curry",
+  "aliases": [
+   "chicken curry",
+   "veg curry"
+  ],
+  "kcalMin": 120,
+  "kcalMax": 200,
+  "protein": 8,
+  "carbs": 6,
+  "fat": 7,
+  "fiber": 1.5,
+  "addedSugar": 1
+ },
+ {
+  "name": "ice cream",
+  "aliases": [],
+  "kcalMin": 207,
+  "kcalMax": 250,
+  "protein": 3.5,
+  "carbs": 23.6,
+  "fat": 11,
+  "fiber": 0.7,
+  "addedSugar": 21
+ },
+ {
+  "name": "granola",
+  "aliases": [],
+  "kcalMin": 471,
+  "kcalMax": 500,
+  "protein": 10,
+  "carbs": 64,
+  "fat": 20,
+  "fiber": 7,
+  "addedSugar": 20
+ }
+]

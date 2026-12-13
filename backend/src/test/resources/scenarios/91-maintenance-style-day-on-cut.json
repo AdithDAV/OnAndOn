@@ -1,0 +1,13 @@
+{
+ "name": "eating-at-maintenance-on-a-cut",
+ "description": "Deficit under 300 kcal does not count as a good cut day",
+ "dayOffset": 0,
+ "meals": [
+  {"name": "Breakfast", "ingredients": "100g oats\n300g greek yogurt\n30g whey protein\n1 banana"},
+  {"name": "Lunch", "ingredients": "250g chicken breast\n300g white rice\n15g olive oil"},
+  {"name": "Dinner", "ingredients": "200g steak\n400g potato\n10g butter"}
+ ],
+ "burn": {"totalBurn": 2900, "activeBurn": 600},
+ "workout": null,
+ "expect": {"verdict": "BAD", "balanceType": "DEFICIT"}
+}

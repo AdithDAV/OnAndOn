@@ -1,0 +1,102 @@
+{
+ "name": "chest-biceps-on-target-cut",
+ "description": "Chest + biceps day, high protein, ~500 kcal deficit",
+ "dayOffset": -4,
+ "meals": [
+  {
+   "name": "Breakfast",
+   "ingredients": "80g oats\n250g greek yogurt\n1 banana\n30g whey protein"
+  },
+  {
+   "name": "Lunch",
+   "ingredients": "200g chicken breast\n250g white rice\n150g broccoli\n10g olive oil"
+  },
+  {
+   "name": "Snack",
+   "ingredients": "30g almonds, 1 apple"
+  },
+  {
+   "name": "Dinner",
+   "ingredients": "180g salmon\n300g sweet potato\n100g spinach"
+  }
+ ],
+ "burn": {
+  "totalBurn": 3100,
+  "activeBurn": 850
+ },
+ "workout": {
+  "split": "CHEST_BICEPS",
+  "sets": [
+   {
+    "exerciseId": "incline-db-press",
+    "reps": 10,
+    "weight": 26,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "incline-db-press",
+    "reps": 9,
+    "weight": 26,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "incline-db-press",
+    "reps": 8,
+    "weight": 26,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "flat-bb-bench",
+    "reps": 8,
+    "weight": 70,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "flat-bb-bench",
+    "reps": 7,
+    "weight": 70,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "high-to-low-cable-fly",
+    "reps": 12,
+    "weight": 15,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "high-to-low-cable-fly",
+    "reps": 12,
+    "weight": 15,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "incline-db-curl",
+    "reps": 10,
+    "weight": 12,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "incline-db-curl",
+    "reps": 10,
+    "weight": 12,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "bb-curl",
+    "reps": 10,
+    "weight": 30,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "hammer-curl",
+    "reps": 12,
+    "weight": 14,
+    "unit": "kg"
+   }
+  ]
+ },
+ "expect": {
+  "verdict": "GOOD",
+  "balanceType": "DEFICIT"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "name": "today-in-progress",
+ "description": "Today so far: two meals logged, watch burn not entered yet",
+ "dayOffset": 0,
+ "meals": [
+  {
+   "name": "Breakfast",
+   "ingredients": "80g oats\n200g greek yogurt\n100g berries\n30g whey protein"
+  },
+  {
+   "name": "Lunch",
+   "ingredients": "2 chapati\n200g lentils\n150g chicken curry\n100g cucumber"
+  }
+ ],
+ "burn": null,
+ "workout": null,
+ "expect": {
+  "verdict": "PENDING",
+  "balanceType": null
+ }
+}

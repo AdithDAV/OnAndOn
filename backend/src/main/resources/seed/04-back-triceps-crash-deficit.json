@@ -1,0 +1,68 @@
+{
+ "name": "back-triceps-crash-deficit",
+ "description": "Back + triceps on very little food: deficit too aggressive",
+ "dayOffset": -1,
+ "meals": [
+  {
+   "name": "Breakfast",
+   "ingredients": "200g egg whites"
+  },
+  {
+   "name": "Lunch",
+   "ingredients": "200g chicken breast\n200g mixed salad"
+  },
+  {
+   "name": "Dinner",
+   "ingredients": "200g tuna\n200g broccoli"
+  }
+ ],
+ "burn": {
+  "totalBurn": 3200,
+  "activeBurn": 1000
+ },
+ "workout": {
+  "split": "BACK_TRICEPS",
+  "sets": [
+   {
+    "exerciseId": "lat-pulldown",
+    "reps": 10,
+    "weight": 60,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "lat-pulldown",
+    "reps": 9,
+    "weight": 60,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "seated-cable-row",
+    "reps": 10,
+    "weight": 55,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "back-extension",
+    "reps": 12,
+    "weight": 0,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "overhead-cable-ext",
+    "reps": 12,
+    "weight": 20,
+    "unit": "kg"
+   },
+   {
+    "exerciseId": "rope-pushdown",
+    "reps": 12,
+    "weight": 25,
+    "unit": "kg"
+   }
+  ]
+ },
+ "expect": {
+  "verdict": "BAD",
+  "balanceType": "DEFICIT"
+ }
+}
