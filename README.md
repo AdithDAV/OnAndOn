@@ -10,7 +10,7 @@ A mobile-first web app for logging gym sessions and food, with a daily summary t
 
 ```bash
 cd backend
-mvn test                              # 62 tests
+mvn test                              # 68 tests
 LOAD_SAMPLE_DATA=true mvn spring-boot:run   # http://localhost:8080
 ```
 
@@ -18,7 +18,8 @@ LOAD_SAMPLE_DATA=true mvn spring-boot:run   # http://localhost:8080
 
 | Variable | What it does |
 |---|---|
-| `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` | Use Postgres instead of the local H2 file |
+| `SPRING_PROFILES_ACTIVE=postgres` | Use the hosted Postgres database instead of the local H2 file |
+| `DATABASE_URL` | With the postgres profile: Neon's connection string, as Neon shows it (`postgresql://user:password@host/db?sslmode=require`) |
 | `APP_ACCESS_TOKEN` | When set, every `/api/**` call must send `X-App-Token` with this value |
 | `ALLOWED_ORIGINS` | Comma-separated origins allowed to call the API (default `http://localhost:5173`) |
 | `LOAD_SAMPLE_DATA` | `true` loads the sample week into an empty database |
@@ -46,6 +47,21 @@ Your body stats (weight, height, targets) belong only in `personal-seed.json`, w
 - A good day: at or under the calorie target, protein at least 80% of target, and no surplus.
 - Overload: when every set at the top weight reaches the top of the rep range, add 5 lb (upper body) or 10 lb (lower body); otherwise aim for one more rep on the weakest set.
 - Split rotation: chest and biceps, back and triceps, legs, shoulders.
+
+## Hosting (free, no card)
+
+- **Front end:** GitHub Pages, built and deployed by `.github/workflows/ci.yml` on every push to `main` once `frontend/` exists.
+- **Backend:** Render free web service from `render.yaml` (it sleeps after 15 minutes idle and takes about a minute to wake).
+- **Database:** Neon free Postgres.
+
+### One-time setup
+
+1. **Neon:** sign up at neon.tech with GitHub, create a project named `onandon`, then copy the connection string from the project's Connect button.
+2. **Render:** sign up at render.com with GitHub and let it see the OnAndOn repo. Choose New, then Blueprint, pick OnAndOn, and Render reads `render.yaml`. When it asks for values, paste the Neon string into `DATABASE_URL` and a long random text into `APP_ACCESS_TOKEN` (for example from `openssl rand -hex 24`). Your API will be at `https://onandon-api.onrender.com` or a similar name Render shows.
+3. **GitHub Pages:** in the repo's Settings, open Pages and set Source to GitHub Actions. Then in Settings, Secrets and variables, Actions, Variables, add `VITE_API_URL` with your Render URL.
+4. **Phone:** open `https://adithdav.github.io/OnAndOn/`, enter the access token once in Settings, then use Share, Add to Home Screen.
+
+The repo is public, so nothing secret is in it: the database string, access token and any photo API key live only in Render's settings.
 
 ## Still to do
 
