@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { api } from './api'
+import { api, apiUrl } from './api'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -26,5 +26,13 @@ describe('api.estimatePhoto', () => {
     await api.estimatePhoto(new File(['x'], 'plate.jpg', { type: 'image/jpeg' }), '')
 
     expect((fetchMock.mock.calls[0][1].body as FormData).has('hint')).toBe(false)
+  })
+})
+
+describe('apiUrl', () => {
+  it('does not double the slash when the server address ends in one', () => {
+    expect(apiUrl('https://onandon.onrender.com/', '/api/splits')).toBe('https://onandon.onrender.com/api/splits')
+    expect(apiUrl('https://onandon.onrender.com', '/api/splits')).toBe('https://onandon.onrender.com/api/splits')
+    expect(apiUrl('', '/api/splits')).toBe('/api/splits')
   })
 })

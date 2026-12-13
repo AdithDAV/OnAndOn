@@ -28,6 +28,11 @@ export interface DaySummary {
 }
 export interface Burn { date: string; totalBurn: number; activeBurn: number }
 
+/** Joins the API address and a path without doubling the slash, e.g. when API_URL ends in "/". */
+export function apiUrl(base: string, path: string): string {
+  return base.replace(/\/+$/, '') + path
+}
+
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? ''
 
 const TOKEN_KEY = 'accessToken'
@@ -36,7 +41,7 @@ async function call<T>(path: string, init?: RequestInit, retried = false): Promi
   const token = localStorage.getItem(TOKEN_KEY)
   const headers: Record<string, string> = init?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }
   if (token) headers['X-Access-Token'] = token
-  const res = await fetch(BASE + path, { ...init, headers })
+  const res = await fetch(apiUrl(BASE, path), { ...init, headers })
   if (res.status === 401 && !retried) {
     const entered = window.prompt('Passcode for this OnAndOn server')
     if (entered) {
