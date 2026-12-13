@@ -3,7 +3,7 @@
 A mobile-first web app for logging gym sessions and food, with a daily summary that shows calories eaten, protein, fiber, Apple Watch burn (adjusted), deficit or surplus, and a good-or-bad-day verdict.
 
 - **Backend:** Java 21, Spring Boot 4.2, JPA (H2 file database by default, Postgres via `DATABASE_URL`).
-- **Frontend:** React (to be built in `frontend/`), installable on a phone as a PWA.
+- **Frontend:** React + TypeScript + Vite in `frontend/`, installable on a phone as a PWA.
 - **Shared:** `shared/exercises.json` (exercise library) and `shared/sample-data.json` (a sample week).
 
 ## Run the backend
@@ -13,6 +13,33 @@ cd backend
 mvn test                              # 68 tests
 LOAD_SAMPLE_DATA=true mvn spring-boot:run   # http://localhost:8080
 ```
+
+## Run the app on your phone (local network)
+
+```bash
+cd backend && LOAD_SAMPLE_DATA=true mvn spring-boot:run   # API on :8080
+cd frontend && npm install && npm run dev -- --host       # proxies /api to :8080
+```
+
+Open the printed network address on your phone and use Share, Add to Home Screen.
+
+```bash
+cd frontend && npm test        # Vitest: ingredient parser, editor, workout flow, summary
+```
+
+### What the app does
+
+- **Today:** end-of-day card with calories eaten, protein, fiber, total burned, adjusted burn, active calories,
+  deficit or surplus and a good or bad verdict (never a list of foods). Apple Watch total, active and steps are typed in.
+- **Gym:** pick a split (the rotation's next day is suggested), tick the equipment you have, then go one exercise at a
+  time: region, form cues, where to feel it, what to fix if you feel it elsewhere, the overload hint and last time's
+  sets. Swap gives another exercise for the same area. Log reps and weight in your unit, then Next.
+- **Food:** type ingredients with grams (`200g chicken breast`, `2 eggs`, `4 oz salmon`) and the phone breaks them
+  down from a built-in table: calories, protein, carbs, fat, fiber and added sugar per item, all editable. Changing
+  grams rescales the item. Foods that vary (pizza, curry, burgers) and typed ranges (`200-250 kcal`) use the higher
+  number. Unknown foods are flagged for you to fill in. The photo button sends the picture to `/api/food/estimate`,
+  which works once a vision provider is configured on the server.
+- **Settings:** access token for the server, daily targets, lb or kg.
 
 ## Environment variables
 
@@ -59,12 +86,12 @@ Your body stats (weight, height, targets) belong only in `personal-seed.json`, w
 1. **Neon:** sign up at neon.tech with GitHub, create a project named `onandon`, then copy the connection string from the project's Connect button.
 2. **Render:** sign up at render.com with GitHub and let it see the OnAndOn repo. Choose New, then Blueprint, pick OnAndOn, and Render reads `render.yaml`. When it asks for values, paste the Neon string into `DATABASE_URL` and a long random text into `APP_ACCESS_TOKEN` (for example from `openssl rand -hex 24`). Your API will be at `https://onandon-api.onrender.com` or a similar name Render shows.
 3. **GitHub Pages:** in the repo's Settings, open Pages and set Source to GitHub Actions. Then in Settings, Secrets and variables, Actions, Variables, add `VITE_API_URL` with your Render URL.
-4. **Phone:** open `https://adithdav.github.io/OnAndOn/`, enter the access token once in Settings, then use Share, Add to Home Screen.
+4. **Phone:** open `https://adithdav.github.io/onandon/`, enter the access token once in Settings, then use Share, Add to Home Screen.
 
 The repo is public, so nothing secret is in it: the database string, access token and any photo API key live only in Render's settings.
 
 ## Still to do
 
-- React mobile app (dashboard, guided workout, food entry with editable breakdown, watch numbers, weight trend, settings), built test-first with Vitest.
+- Weight trend screen.
 - Photo calorie estimates (choose a vision provider; the key goes in an environment variable, never in git).
 - `docs/TEST_SCENARIOS.md`, CI, and hosting.

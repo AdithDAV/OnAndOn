@@ -44,7 +44,7 @@ jobs:
         env:
           # Set this repository variable to your Render URL, e.g. https://onandon-api.onrender.com
           VITE_API_URL: ${{ vars.VITE_API_URL }}
-          VITE_BASE_PATH: /OnAndOn/
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: |
           npm ci
           npm test -- --run
