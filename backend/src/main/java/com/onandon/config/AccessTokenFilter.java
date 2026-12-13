@@ -27,7 +27,11 @@ public class AccessTokenFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return token == null || !request.getRequestURI().startsWith("/api/");
+        return token == null
+                || !request.getRequestURI().startsWith("/api/")
+                || "/api/health".equals(request.getRequestURI())
+                // Browsers send a CORS preflight without custom headers; the real request still needs the passcode.
+                || "OPTIONS".equalsIgnoreCase(request.getMethod());
     }
 
     @Override

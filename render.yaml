@@ -1,20 +1,24 @@
-# Render Blueprint: free web service built from the Dockerfile.
-# Free instances sleep after ~15 min idle (first request then takes ~1 min) and their disk is
-# wiped on every deploy/restart, so point SPRING_DATASOURCE_* at a free hosted Postgres to keep data.
+# Render Blueprint: free web service built from the Dockerfile, backed by a free Neon Postgres.
+# Free instances sleep after ~15 min idle (the first request then takes about a minute).
+# Deploys are started by GitHub Actions (deploy hook) only after the tests pass on main,
+# so Render's own auto-deploy is off.
 services:
   - type: web
     name: onandon
     runtime: docker
     plan: free
-    healthCheckPath: /api/splits
+    autoDeploy: false
+    healthCheckPath: /api/health
     envVars:
-      - key: ONANDON_ACCESS_TOKEN
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: DATABASE_URL            # Neon connection string, postgresql://user:pass@host/db?sslmode=require
+        sync: false
+      - key: ONANDON_ACCESS_TOKEN    # the passcode the phone app asks for once
         generateValue: true
-      - key: PERSONAL_STATS_FILE
+      - key: ALLOWED_ORIGINS         # the GitHub Pages site that calls this API
+        value: https://adithdav.github.io
+      - key: ANTHROPIC_API_KEY       # optional: turns on photo calorie estimates
+        sync: false
+      - key: PERSONAL_STATS_FILE     # optional: body stats uploaded as a Render secret file
         value: /etc/secrets/personal-stats.local.json
-      - key: SPRING_DATASOURCE_URL
-        sync: false
-      - key: SPRING_DATASOURCE_USERNAME
-        sync: false
-      - key: SPRING_DATASOURCE_PASSWORD
-        sync: false

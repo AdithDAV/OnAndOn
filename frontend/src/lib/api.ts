@@ -65,9 +65,10 @@ export const api = {
   deleteSet: (id: number, index: number) => call<WorkoutSession>(`/api/workouts/${id}/sets/${index}`, { method: 'DELETE' }),
 
   estimate: (ingredients: string) => call<MealItem[]>('/api/meals/estimate', json('POST', { ingredients })),
-  estimatePhoto: (photo: File) => {
+  estimatePhoto: (photo: File, hint?: string) => {
     const form = new FormData()
     form.append('photo', photo)
+    if (hint?.trim()) form.append('hint', hint.trim())
     return call<PhotoResult>('/api/meals/estimate-photo', { method: 'POST', body: form })
   },
   meals: (date: string) => call<Meal[]>(`/api/meals?date=${date}`),

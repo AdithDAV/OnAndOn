@@ -9,7 +9,7 @@ public class DisabledPhotoAnalyzer implements PhotoAnalyzer {
     }
 
     @Override
-    public Optional<String> describeIngredients(byte[] image, String contentType) {
+    public Optional<PhotoAnalysis> analyze(byte[] image, String contentType, String hint) {
         return Optional.empty();
     }
 }

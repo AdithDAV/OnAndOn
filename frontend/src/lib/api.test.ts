@@ -1,0 +1,30 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { api } from './api'
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('api.estimatePhoto', () => {
+  it('sends the photo with what was typed next to it', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ configured: true, ingredients: '150g Rice', items: [], message: null }), { status: 200 }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    await api.estimatePhoto(new File(['x'], 'plate.jpg', { type: 'image/jpeg' }), '  Cava bowl  ')
+
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(url).toMatch(/\/api\/meals\/estimate-photo$/)
+    const form = init.body as FormData
+    expect(form.get('hint')).toBe('Cava bowl')
+    expect((form.get('photo') as File).name).toBe('plate.jpg')
+  })
+
+  it('leaves the hint out when nothing was typed', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ configured: false, ingredients: null, items: [], message: 'off' })))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await api.estimatePhoto(new File(['x'], 'plate.jpg', { type: 'image/jpeg' }), '')
+
+    expect((fetchMock.mock.calls[0][1].body as FormData).has('hint')).toBe(false)
+  })
+})

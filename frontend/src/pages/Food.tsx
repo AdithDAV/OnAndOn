@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { shrinkPhoto } from '../lib/image'
 import { api, type Meal, type MealItem } from '../lib/api'
 import { MealEditor } from '../components/MealEditor'
 
@@ -23,10 +24,12 @@ export function Food({ date }: { date: string }) {
     setBusy(true)
     setNote(null)
     try {
-      const res = await api.estimatePhoto(file)
+      // Anything already typed (a restaurant, brand or weight) goes with the photo as a hint.
+      const res = await api.estimatePhoto(await shrinkPhoto(file), text)
       if (res.configured && res.ingredients) {
         setText(res.ingredients)
         setItems(res.items)
+        setNote(res.message)
       } else {
         setNote(res.message)
       }

@@ -1,9 +1,19 @@
-name: CI
+name: CI/CD
+
+# Every pull request runs the backend and frontend tests and a Docker build.
+# A push to main (a merged pull request) runs the same checks, then deploys:
+#   - the React app to GitHub Pages (needs the repo variable API_URL)
+#   - the Spring Boot API to Render (needs the repo secret RENDER_DEPLOY_HOOK_URL)
+# Either deploy is skipped, with a notice, until its setting exists. See README "Deploying".
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   backend:
@@ -42,3 +52,69 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t onandon .
+
+  deploy-backend:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: [docker]
+    concurrency:
+      group: deploy-backend
+      cancel-in-progress: false
+    steps:
+      - name: Trigger the Render deploy hook
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::RENDER_DEPLOY_HOOK_URL is not set, so the backend was not deployed. See README 'Deploying'."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Render deploy started."
+
+  build-pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.API_URL != ''
+    runs-on: ubuntu-latest
+    needs: [docker]
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_API_BASE: ${{ vars.API_URL }}
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+      # Hash routing means a deep link never needs a server, but a 404 page keeps stray links working.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy-pages:
+    needs: [build-pages]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: deploy-pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  pages-skipped:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.API_URL == ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::notice::Repo variable API_URL is not set, so GitHub Pages was not deployed. See README 'Deploying'."

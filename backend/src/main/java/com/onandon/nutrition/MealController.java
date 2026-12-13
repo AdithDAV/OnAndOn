@@ -41,14 +41,30 @@ public class MealController {
     }
 
     @PostMapping(value = "/estimate-photo", consumes = "multipart/form-data")
-    public PhotoResult estimatePhoto(@RequestParam("photo") MultipartFile photo) throws IOException {
+    public PhotoResult estimatePhoto(@RequestParam("photo") MultipartFile photo,
+                                     @RequestParam(value = "hint", required = false) String hint) throws IOException {
         if (!photoAnalyzer.isConfigured()) {
             return new PhotoResult(false, null, List.of(),
                     "Photo recognition is not set up. Type what's on the plate with grams and it will be broken down.");
         }
-        return photoAnalyzer.describeIngredients(photo.getBytes(), photo.getContentType())
-                .map(text -> new PhotoResult(true, text, estimator.estimate(text), null))
-                .orElse(new PhotoResult(true, null, List.of(), "Couldn't recognise the food in this photo."));
+        try {
+            return photoAnalyzer.analyze(photo.getBytes(), photo.getContentType(), hint)
+                    .map(a -> new PhotoResult(true, asIngredientLines(a.items()), a.items(), a.notes()))
+                    .orElse(new PhotoResult(true, null, List.of(), "Couldn't recognise the food in this photo."));
+        } catch (PhotoAnalyzer.PhotoAnalysisException e) {
+            return new PhotoResult(true, null, List.of(), e.getMessage());
+        }
+    }
+
+    /** "150g Chicken breast" lines, so the estimate can also be edited as text and re-run. */
+    static String asIngredientLines(List<MealItem> items) {
+        StringBuilder text = new StringBuilder();
+        for (MealItem i : items) {
+            if (!text.isEmpty()) text.append('\n');
+            if (i.grams() != null) text.append(Math.round(i.grams())).append("g ");
+            text.append(i.name());
+        }
+        return text.toString();
     }
 
     @GetMapping
