@@ -16,7 +16,7 @@ export default defineConfig({
       manifest: {
         name: 'OnAndOn',
         short_name: 'OnAndOn',
-        description: 'Gym sessions, food and daily calorie balance',
+        description: 'Mobile-first fitness tracker for guided workouts, nutrition logging and daily energy balance',
         theme_color: '#0e1013',
         background_color: '#0e1013',
         display: 'standalone',

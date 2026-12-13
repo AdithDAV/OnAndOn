@@ -15,6 +15,7 @@
   <artifactId>onandon-backend</artifactId>
   <version>0.1.0</version>
   <name>OnAndOn backend</name>
+  <description>Spring Boot REST API for OnAndOn, a mobile-first fitness tracker</description>
 
   <properties>
     <java.version>21</java.version>
